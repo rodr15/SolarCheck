@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+set -e
+
+MSG_FILE="$1"
+COMMIT_MSG=$(head -n 1 "$MSG_FILE" | tr -d '\r')
+
+PATTERN="^(fix|add|remove|feat|refactor|chore)\([a-z0-9_-]+\): .{3,120}$|^release(\([a-z0-9_-]+\))?: .{3,120}$"
+
+if ! echo "$COMMIT_MSG" | grep -qE "$PATTERN"; then
+  echo "Commit rechazado por formato inválido."
+  echo "Recibido: '$COMMIT_MSG'"
+  echo "Usa: <fix|add|remove>(<feature>): <descripción>  (ej. add(auth): login bloc)"
+  echo "O para release: release: <descripción>"
+  exit 1
+fi

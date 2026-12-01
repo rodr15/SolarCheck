@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+set -e
+
+echo "Ejecutando flutter test antes del push..."
+fvm flutter test

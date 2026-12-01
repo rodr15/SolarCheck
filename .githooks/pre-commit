@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+set -e
+
+echo "Ejecutando dart analyze..."
+fvm dart analyze
+
+echo "Validando regla Data -> Domain -> UI..."
+fvm dart run tool/check_architecture.dart

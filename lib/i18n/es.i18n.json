@@ -1,0 +1,19 @@
+{
+  "appTitle": "Solar check",
+  "projectType": {
+    "utilityScale": "Utility Scale",
+    "distributedGeneration": "Generación distribuida",
+    "selfConsumption": "Autoconsumo"
+  },
+  "errors": {
+    "userNameRequired": "El nombre es obligatorio.",
+    "userEmailRequired": "El correo electrónico es obligatorio.",
+    "userNotFound": "No se encontró el usuario.",
+    "projectNameRequired": "El nombre del proyecto es obligatorio.",
+    "projectNotFound": "No se encontró el proyecto.",
+    "inspectionNotFound": "No se encontró la inspección.",
+    "invalidCatalogJson": "El formato del catálogo de preguntas no es válido.",
+    "storageFailure": "Ocurrió un error al guardar o leer los datos locales.",
+    "unknown": "Ocurrió un error inesperado."
+  }
+}

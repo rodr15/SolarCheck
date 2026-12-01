@@ -1,0 +1,128 @@
+name: Release by Commit Prefix
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+    tags-ignore:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    # Solo se ejecuta si el mensaje del commit empieza por "release:" o "release(...):"
+    if: startsWith(github.event.head_commit.message, 'release:') || startsWith(github.event.head_commit.message, 'release(')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history & tags
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Calculate next version and flavor
+        id: version
+        shell: bash
+        run: |
+          COMMIT_MSG="${{ github.event.head_commit.message }}"
+          BRANCH="${{ github.ref_name }}"
+
+          # Determinar canal y flavor según la rama
+          if [ "$BRANCH" = "main" ]; then
+            FLAVOR="prod"
+            ENTRY_POINT="lib/main_prod.dart"
+            PRERELEASE="false"
+          else
+            FLAVOR="dev"
+            ENTRY_POINT="lib/main_dev.dart"
+            PRERELEASE="true"
+          fi
+
+          # Detectar incremento opcional en el mensaje: release(minor): ... o release(major): ...
+          BUMP="patch"
+          if echo "$COMMIT_MSG" | grep -qiE '^release\(major\):'; then
+            BUMP="major"
+          elif echo "$COMMIT_MSG" | grep -qiE '^release\(minor\):'; then
+            BUMP="minor"
+          fi
+
+          # Último tag estable vMAJOR.MINOR.PATCH
+          LATEST_STABLE=$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' | grep -v -- '-' | sort -V | tail -n 1)
+          if [ -z "$LATEST_STABLE" ]; then
+            LATEST_STABLE="v0.0.0"
+          fi
+
+          CLEAN_VER="${LATEST_STABLE#v}"
+          IFS='.' read -r MAJOR MINOR PATCH <<< "$CLEAN_VER"
+
+          if [ "$BUMP" = "major" ]; then
+            MAJOR=$((MAJOR + 1))
+            MINOR=0
+            PATCH=0
+          elif [ "$BUMP" = "minor" ]; then
+            MINOR=$((MINOR + 1))
+            PATCH=0
+          else
+            PATCH=$((PATCH + 1))
+          fi
+
+          BASE_VERSION="${MAJOR}.${MINOR}.${PATCH}"
+
+          if [ "$FLAVOR" = "prod" ]; then
+            TAG_NAME="v${BASE_VERSION}"
+            PUBSPEC_VERSION="${BASE_VERSION}"
+          else
+            # Buscar último beta para esta BASE_VERSION (ej. v1.0.1-beta.2)
+            LAST_BETA=$(git tag -l "v${BASE_VERSION}-beta.*" | sort -V | tail -n 1)
+            if [ -z "$LAST_BETA" ]; then
+              BETA_NUM=1
+            else
+              LAST_NUM="${LAST_BETA##*.}"
+              BETA_NUM=$((LAST_NUM + 1))
+            fi
+            TAG_NAME="v${BASE_VERSION}-beta.${BETA_NUM}"
+            PUBSPEC_VERSION="${BASE_VERSION}-beta.${BETA_NUM}"
+          fi
+
+          echo "flavor=$FLAVOR" >> "$GITHUB_OUTPUT"
+          echo "entry_point=$ENTRY_POINT" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$PRERELEASE" >> "$GITHUB_OUTPUT"
+          echo "tag_name=$TAG_NAME" >> "$GITHUB_OUTPUT"
+          echo "pubspec_version=$PUBSPEC_VERSION" >> "$GITHUB_OUTPUT"
+          echo "Calculado -> Tag: $TAG_NAME | Flavor: $FLAVOR | Prerelease: $PRERELEASE"
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run quality checks
+        run: |
+          dart analyze
+          dart run tool/check_architecture.dart
+          flutter test
+
+      - name: Build Android APK for flavor
+        run: |
+          flutter build apk \
+            --flavor "${{ steps.version.outputs.flavor }}" \
+            -t "${{ steps.version.outputs.entry_point }}" \
+            --build-name "${{ steps.version.outputs.pubspec_version }}" \
+            --build-number "${{ github.run_number }}"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag_name }}
+          name: ${{ steps.version.outputs.tag_name }} (${{ steps.version.outputs.flavor }})
+          prerelease: ${{ fromJSON(steps.version.outputs.prerelease) }}
+          generate_release_notes: true
+          files: |
+            build/app/outputs/flutter-apk/app-${{ steps.version.outputs.flavor }}-release.apk

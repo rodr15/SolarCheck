@@ -1,0 +1,74 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ / Android Studio
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# VS Code
+# Keep .vscode/ tracked if you want to share launch/FVM settings with your team;
+# otherwise, uncomment the line below.
+#.vscode/
+
+# Flutter / Dart / Pub
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+/coverage/
+.widget_preview/
+
+# Symbolication & Obfuscation
+app.*.symbols
+app.*.map.json
+
+# Android
+**/android/**/gradle-wrapper.jar
+**/android/.gradle
+**/android/captures/
+**/android/gradlew
+**/android/gradlew.bat
+**/android/local.properties
+**/android/**/GeneratedPluginRegistrant.java
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# FVM (Flutter Version Management)
+# Ignore the local SDK symlink/cache, but keep .fvmrc tracked so the team uses the same Flutter version.
+.fvm/flutter_sdk
+.fvm/versions/
+
+# Code generation (build_runner: freezed, json_serializable, hive_ce, injectable, go_router_builder)
+*.g.dart
+*.freezed.dart
+*.config.dart
+
+# Localization (slang generated files)
+lib/i18n/strings.g.dart
+lib/i18n/strings_*.g.dart
+lib/i18n/*.g.dart
+
+# Assets generation (flutter_gen - adjust path if your output directory differs)
+lib/gen/
+
+# Mason (local cache only; keep mason.yaml and bricks/ tracked)
+.mason/

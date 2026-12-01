@@ -1,0 +1,16 @@
+bricks:
+  clean_feature:
+    git:
+      url: git@github.com:rodr15/anthflutterbricks.git
+      path: clean_feature
+      ref: main
+  freezed_bloc:
+    git:
+      url: git@github.com:rodr15/anthflutterbricks.git
+      path: freezed_bloc
+      ref: main
+  go_route:
+    git:
+      url: git@github.com:rodr15/anthflutterbricks.git
+      path: go_route
+      ref: main

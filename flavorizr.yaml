@@ -1,0 +1,11 @@
+flavors:
+  dev:
+    app:
+      name: "Solar check DEV"
+    android:
+      applicationId: "com.example.solarcheck.dev"
+  prod:
+    app:
+      name: "Solar Check"
+    android:
+      applicationId: "com.example.solarcheck"
