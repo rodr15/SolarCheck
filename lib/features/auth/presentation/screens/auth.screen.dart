@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:solar_check/features/auth/presentation/auth_bloc/auth.bloc.dart';
+import 'package:solar_check/features/auth/presentation/bloc/auth/auth.bloc.dart';
 
 class AuthScreen extends StatelessWidget {
   const AuthScreen({super.key});

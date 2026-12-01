@@ -1,6 +1,8 @@
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:solar_check/core/di/injection.dart';
+import 'package:solar_check/features/auth/presentation/bloc/auth/auth.bloc.dart';
 
 import 'app.dart';
 import 'flavors.dart';
@@ -13,5 +15,10 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await configureDependencies();
 
-  runApp(const App());
+  runApp(
+    BlocProvider(
+      create: (_) => getIt<AuthBloc>(),
+      child: const App(),
+    ),
+  );
 }
