@@ -7,8 +7,8 @@ import 'package:solar_check/features/projects/presentation/routes/projects.route
 import 'package:solar_check/features/projects/presentation/widgets/title_with_subtitle.dart';
 import 'package:solar_check/features/projects/presentation/widgets/validate_status_chip.dart';
 
-class LandingProjects extends StatelessWidget {
-  const LandingProjects({
+class ListProjects extends StatelessWidget {
+  const ListProjects({
     super.key,
     required this.projects,
   });
@@ -48,6 +48,7 @@ class LandingProjects extends StatelessWidget {
                             .copyWith(fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 8),
+                      LinearProgressIndicator(value: p.progress.fraction),
                       SizedBox(
                         width: double.infinity,
                         child: Wrap(
