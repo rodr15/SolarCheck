@@ -10,7 +10,7 @@ part 'projects.route.g.dart';
 @TypedGoRoute<LandingRoute>(
   path: '/landing',
   routes: [
-    TypedGoRoute<CreateInspectionRoute>(path: '/create'),
+    TypedGoRoute<CreateProjectRoute>(path: '/create'),
     TypedGoRoute<ProjectsRoute>(
       path: 'projects',
       routes: [
@@ -34,12 +34,12 @@ class LandingRoute extends GoRouteData with $LandingRoute {
       const LandingScreen();
 }
 
-class CreateInspectionRoute extends GoRouteData with $CreateInspectionRoute {
-  const CreateInspectionRoute();
+class CreateProjectRoute extends GoRouteData with $CreateProjectRoute {
+  const CreateProjectRoute();
 
   @override
   Widget build(BuildContext context, GoRouterState state) =>
-      const CreateInspectionScreen();
+      const CreateProjectScreen();
 }
 
 class ProjectsRoute extends GoRouteData with $ProjectsRoute {

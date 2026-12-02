@@ -1,0 +1,130 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:solar_check/features/projects/data/models/validation.status.dart';
+import 'package:solar_check/features/projects/domain/entities/project_list_item.dart';
+import 'package:solar_check/features/projects/presentation/bloc/projects_bloc/projects.bloc.dart';
+import 'package:solar_check/features/projects/presentation/routes/routes/projects.route.dart';
+import 'package:solar_check/features/projects/presentation/widgets/title_with_subtitle.dart';
+import 'package:solar_check/features/projects/presentation/widgets/validate_status_chip.dart';
+
+class LandingProjects extends StatelessWidget {
+  const LandingProjects({
+    super.key,
+    required this.projects,
+  });
+
+  final List<ProjectListItem> projects;
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const TitleWithSubtitle(
+              title: 'Tus proyectos',
+              subTitle: '',
+            ),
+            const SizedBox(height: 8),
+            ...projects.map((p) {
+              final inspectionValues = p.inspectionValidation;
+              return Card(
+                margin: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 6,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        p.project.name,
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodyLarge!
+                            .copyWith(fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 8),
+                      SizedBox(
+                        width: double.infinity,
+                        child: Wrap(
+                          alignment: WrapAlignment.center,
+                          runAlignment: WrapAlignment.center,
+                          spacing: 8.0,
+                          runSpacing: 4.0,
+                          children: ValidationStatus.values
+                              .map((s) => ValidateStatusChip(
+                                    status: s,
+                                    optionalText: '${inspectionValues[s]}',
+                                    shortText: true,
+                                    showTooltip: true,
+                                  ))
+                              .toList(),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      ElevatedButton(
+                        onPressed: () async {
+                          InspectionResumeRoute(projectId: p.project.projectId)
+                              .go(context);
+                        },
+                        child: const SizedBox(
+                          width: double.infinity,
+                          child: Center(
+                            child: Text('Continuar inspeccion'),
+                          ),
+                        ),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        spacing: 5,
+                        children: [
+                          Expanded(
+                            child: ElevatedButton.icon(
+                              onPressed: () => context
+                                  .read<ProjectsBloc>()
+                                  .add(ProjectsEvent.share(p.project)),
+                              label: Text('Whatsapp'),
+                              icon: Icon(Icons.message),
+                            ),
+                          ),
+                          Expanded(
+                            child: ElevatedButton.icon(
+                              onPressed: () => context
+                                  .read<ProjectsBloc>()
+                                  .add(ProjectsEvent.download(p.project)),
+                              label: Text('Guardar'),
+                              icon: Icon(Icons.save),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }),
+            const SizedBox(height: 12),
+            Center(
+              child: ElevatedButton(
+                onPressed: () => CreateProjectRoute().go(context),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.add_outlined),
+                    SizedBox(width: 8),
+                    Text('Crea nuevo proyecto'),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
+        ),
+      ),
+    );
+  }
+}

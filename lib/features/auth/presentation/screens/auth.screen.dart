@@ -7,19 +7,18 @@ class AuthScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(title: const Text('Auth')),
         body: BlocListener<AuthBloc, AuthState>(
-          listener: (context, state) {
-            state.whenOrNull(
-              error: (error) {
-                /* [ASRF] TODO: Here navigate to register user */
-              },
-              success: (error) {
-                /* [ASRF] TODO: Here navigate to landing */
-              },
-            );
+      listener: (context, state) {
+        state.whenOrNull(
+          error: (error) {
+            /* [ASRF] TODO: Here navigate to register user */
           },
-          child: Center(child: CircularProgressIndicator()),
-        ));
+          success: (error) {
+            /* [ASRF] TODO: Here navigate to landing */
+          },
+        );
+      },
+      child: Center(child: CircularProgressIndicator()),
+    ));
   }
 }

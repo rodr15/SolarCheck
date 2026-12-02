@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
-class CreateInspectionScreen extends StatelessWidget {
-  const CreateInspectionScreen({super.key});
+class CreateProjectScreen extends StatelessWidget {
+  const CreateProjectScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

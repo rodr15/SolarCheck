@@ -27,33 +27,51 @@ class RegisterScreen extends StatelessWidget {
 
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  TextField(
-                    onChanged: (value) =>
-                        bloc.add(RegisterEvent.nameChanged(value)),
-                    decoration: InputDecoration(
-                      labelText: t.inputs.name.label,
-                      hintText: t.inputs.name.hintText,
-                      errorText: state.name.displayError != null
-                          ? t.inputs.name.errorText
-                          : null,
-                      border: const OutlineInputBorder(),
+                  Container(
+                    width: 100,
+                    height: 300,
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.primaryContainer,
+                      borderRadius: BorderRadius.circular(100),
+                    ),
+                    child: Icon(
+                      Icons.solar_power_rounded,
+                      size: 200,
+                      color: Theme.of(context).colorScheme.primary,
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  TextField(
-                    onChanged: (value) =>
-                        bloc.add(RegisterEvent.emailChanged(value)),
-                    keyboardType: TextInputType.emailAddress,
-                    decoration: InputDecoration(
-                      labelText: t.inputs.email.label,
-                      hintText: t.inputs.email.hintText,
-                      errorText: state.email.displayError != null
-                          ? t.inputs.email.errorText
-                          : null,
-                      border: const OutlineInputBorder(),
-                    ),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    spacing: 16,
+                    children: [
+                      TextField(
+                        onChanged: (value) =>
+                            bloc.add(RegisterEvent.nameChanged(value)),
+                        decoration: InputDecoration(
+                          labelText: t.inputs.name.label,
+                          hintText: t.inputs.name.hintText,
+                          errorText: state.name.displayError != null
+                              ? t.inputs.name.errorText
+                              : null,
+                          border: const OutlineInputBorder(),
+                        ),
+                      ),
+                      TextField(
+                        onChanged: (value) =>
+                            bloc.add(RegisterEvent.emailChanged(value)),
+                        keyboardType: TextInputType.emailAddress,
+                        decoration: InputDecoration(
+                          labelText: t.inputs.email.label,
+                          hintText: t.inputs.email.hintText,
+                          errorText: state.email.displayError != null
+                              ? t.inputs.email.errorText
+                              : null,
+                          border: const OutlineInputBorder(),
+                        ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(

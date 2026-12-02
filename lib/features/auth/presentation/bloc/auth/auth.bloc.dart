@@ -8,11 +8,13 @@ part 'auth.bloc.freezed.dart';
 part 'auth.event.dart';
 part 'auth.state.dart';
 
-@injectable
+@singleton
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
-  final GetUserUseCase getUserUseCase;
+  final GetUserUseCase _getUserUseCase;
 
-  AuthBloc({required this.getUserUseCase}) : super(const AuthState.initial()) {
+  AuthBloc({required GetUserUseCase getUserUseCase})
+      : _getUserUseCase = getUserUseCase,
+        super(const AuthState.initial()) {
     on<_Load>(_onLoad);
   }
 
@@ -23,8 +25,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     emit(const AuthState.loading());
 
     try {
-      final user = await getUserUseCase.call();
-      emit(AuthState.success(user!));
+      final user = await _getUserUseCase.call();
+
+      if (user == null) {
+        emit(AuthState.empty());
+        return;
+      }
+      emit(AuthState.success(user));
     } catch (e) {
       emit(AuthState.error(e.toString()));
     }
