@@ -16,10 +16,10 @@ class InspectionResumeBloc
   final WatchInspectionUseCase _watchInspection;
   final GetLastInspectionUseCase _getLastInspection;
 
-  InspectionResumeBloc(
-      {required WatchInspectionUseCase watchInspectionUseCase,
-      required GetLastInspectionUseCase getLastInspection})
-      : _getLastInspection = getLastInspection,
+  InspectionResumeBloc({
+    required WatchInspectionUseCase watchInspectionUseCase,
+    required GetLastInspectionUseCase getLastInspection,
+  })  : _getLastInspection = getLastInspection,
         _watchInspection = watchInspectionUseCase,
         super(const InspectionResumeState.initial()) {
     on<_Load>(_onLoad);

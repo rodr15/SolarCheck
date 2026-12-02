@@ -10,14 +10,14 @@ import 'package:solar_check/features/projects/presentation/screens/screens.dart'
 part 'projects.route.g.dart';
 
 @TypedGoRoute<ProjectsRoute>(
-  path: '/projects',
+  path: '/',
   routes: [
     TypedGoRoute<CreateProjectRoute>(path: 'create'),
     TypedGoRoute<InspectionResumeRoute>(
       path: ':projectId/resume',
       routes: [
         TypedGoRoute<InspectionQuestionaryRoute>(
-          path: 'questionary',
+          path: ':inspectionId/questionary',
         ),
       ],
     ),
@@ -69,8 +69,8 @@ class InspectionResumeRoute extends GoRouteData with $InspectionResumeRoute {
 class InspectionQuestionaryRoute extends GoRouteData
     with $InspectionQuestionaryRoute {
   const InspectionQuestionaryRoute({
-    required this.projectId,
     required this.inspectionId,
+    required this.projectId,
   });
 
   final String projectId;
