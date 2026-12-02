@@ -35,10 +35,6 @@
     }
   },
   "project": {
-    "createProject": "Crear un proyecto nuevo",
-    "projectName": "Nombre del proyecto",
-    "projectType": "Tipo de proyecto",
-    "base": "Plantilla base",
     "tooltip": {
       "nameTooltip": "Identificador principal para tus reportes de inspección"
     },
@@ -50,7 +46,23 @@
     },
     "buttons": {
       "initProject": "Iniciar proyecto"
+    },
+    "createProject": "Crear un proyecto nuevo",
+    "projectName": "Nombre del proyecto",
+    "projectType": "Tipo de proyecto",
+    "base": "Plantilla base",
+    "yourProjects": "Tus proyectos"
+  },
+  "inspection": {
+    "continueInspection": "Continuar inspección",
+    "resume": "Inspection resume"
+  },
+  "catalog": {
+    "error": {
+      "loading": "Error cargando el catalogo, por favor intentelo más tarde"
     }
   },
-  "required": "Requerido"
+  "required": "Requerido",
+  "whatsapp": "WhatsApp",
+  "save": "Guardar"
 }

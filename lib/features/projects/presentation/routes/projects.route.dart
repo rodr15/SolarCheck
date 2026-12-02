@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:solar_check/core/di/injection.dart';
 import 'package:solar_check/features/projects/presentation/bloc/create_project_bloc/create_project.bloc.dart';
+import 'package:solar_check/features/projects/presentation/bloc/inspection_resume_bloc/inspection_resume.bloc.dart';
 import 'package:solar_check/features/projects/presentation/bloc/projects_bloc/projects.bloc.dart';
 import 'package:solar_check/features/projects/presentation/screens/screens.dart';
 
@@ -47,14 +48,22 @@ class CreateProjectRoute extends GoRouteData with $CreateProjectRoute {
 }
 
 class InspectionResumeRoute extends GoRouteData with $InspectionResumeRoute {
-  const InspectionResumeRoute({required this.projectId});
+  const InspectionResumeRoute({this.projectId, this.inspectionId});
 
-  final String projectId;
+  final String? projectId;
+  final String? inspectionId;
 
   @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      /* [ASRF] TODO: Here init the bloc with projectId: projectId */
-      InspectionResumeScreen();
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (_) => getIt<InspectionResumeBloc>()
+        ..add(InspectionResumeEvent.load(
+          projectId: projectId,
+          inspectionId: inspectionId,
+        )),
+      child: InspectionResumeScreen(),
+    );
+  }
 }
 
 class InspectionQuestionaryRoute extends GoRouteData

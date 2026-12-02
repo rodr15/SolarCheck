@@ -3,7 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:solar_check/features/projects/domain/entities/project.entity.dart';
 import 'package:solar_check/features/projects/domain/entities/project_list_item.dart';
-import 'package:solar_check/features/projects/domain/usecases/watch_all_project_with_progress.dart';
+import 'package:solar_check/features/projects/domain/usecases/watch_all_project_with_progress.usecase.dart';
 
 part 'projects.bloc.freezed.dart';
 part 'projects.event.dart';

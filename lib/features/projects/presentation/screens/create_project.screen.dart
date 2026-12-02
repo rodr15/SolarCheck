@@ -22,7 +22,7 @@ class CreateProjectScreen extends StatelessWidget {
         },
         builder: (context, state) {
           final bloc = context.read<CreateProjectBloc>();
-          ProjectType selectedType = state.type.value!;
+          ProjectType selectedType = state.type.value;
           return SafeArea(
             child: Scaffold(
               appBar: AppBar(

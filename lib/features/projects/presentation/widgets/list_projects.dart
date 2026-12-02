@@ -6,6 +6,7 @@ import 'package:solar_check/features/projects/presentation/bloc/projects_bloc/pr
 import 'package:solar_check/features/projects/presentation/routes/projects.route.dart';
 import 'package:solar_check/features/projects/presentation/widgets/title_with_subtitle.dart';
 import 'package:solar_check/features/projects/presentation/widgets/validate_status_chip.dart';
+import 'package:solar_check/i18n/strings.g.dart';
 
 class ListProjects extends StatelessWidget {
   const ListProjects({
@@ -23,8 +24,8 @@ class ListProjects extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const TitleWithSubtitle(
-              title: 'Tus proyectos',
+            TitleWithSubtitle(
+              title: t.project.yourProjects,
               subTitle: '',
             ),
             const SizedBox(height: 8),
@@ -68,14 +69,13 @@ class ListProjects extends StatelessWidget {
                       ),
                       const SizedBox(height: 12),
                       ElevatedButton(
-                        onPressed: () async {
-                          InspectionResumeRoute(projectId: p.project.projectId)
-                              .go(context);
-                        },
-                        child: const SizedBox(
+                        onPressed: () async => InspectionResumeRoute(
+                                projectId: p.project.projectId)
+                            .go(context),
+                        child: SizedBox(
                           width: double.infinity,
                           child: Center(
-                            child: Text('Continuar inspeccion'),
+                            child: Text(t.inspection.continueInspection),
                           ),
                         ),
                       ),
@@ -88,7 +88,7 @@ class ListProjects extends StatelessWidget {
                               onPressed: () => context
                                   .read<ProjectsBloc>()
                                   .add(ProjectsEvent.share(p.project)),
-                              label: Text('Whatsapp'),
+                              label: Text(t.whatsapp),
                               icon: Icon(Icons.message),
                             ),
                           ),
@@ -97,7 +97,7 @@ class ListProjects extends StatelessWidget {
                               onPressed: () => context
                                   .read<ProjectsBloc>()
                                   .add(ProjectsEvent.download(p.project)),
-                              label: Text('Guardar'),
+                              label: Text(t.save),
                               icon: Icon(Icons.save),
                             ),
                           ),
@@ -112,12 +112,12 @@ class ListProjects extends StatelessWidget {
             Center(
               child: ElevatedButton(
                 onPressed: () => CreateProjectRoute().go(context),
-                child: const Row(
+                child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(Icons.add_outlined),
                     SizedBox(width: 8),
-                    Text('Crea nuevo proyecto'),
+                    Text(t.project.createProject),
                   ],
                 ),
               ),

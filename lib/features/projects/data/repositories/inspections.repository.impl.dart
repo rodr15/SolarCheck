@@ -50,4 +50,20 @@ class InspectionsRepositoryImpl implements InspectionsRepository {
   Future<void> saveInspection(Inspection inspection) async {
     await _dataSource.save(InspectionModel.fromEntity(inspection));
   }
+
+  @override
+  Stream<Inspection> watchInspection(String inspectionId) {
+    return _dataSource
+        .watchInspection(inspectionId)
+        .map((model) => model.toEntity())
+        .handleError((Object error, StackTrace stackTrace) {
+      if (error is AppException) {
+        throw error;
+      }
+      throw AppException(
+        AppErrorCode.storageFailure,
+        detail: error.toString(),
+      );
+    });
+  }
 }

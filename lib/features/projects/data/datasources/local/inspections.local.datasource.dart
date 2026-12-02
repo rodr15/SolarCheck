@@ -1,5 +1,6 @@
 import 'package:hive_ce/hive_ce.dart';
 import 'package:injectable/injectable.dart';
+import 'package:solar_check/core/errors/errors.dart';
 import 'package:solar_check/features/projects/data/models/inspection.model.dart';
 
 @LazySingleton()
@@ -27,4 +28,20 @@ class InspectionLocalDataSource {
 
   Future<void> save(InspectionModel inspection) =>
       _inspectionsBox.put(inspection.inspectionId, inspection);
+
+  Stream<InspectionModel> watchInspection(String inspectionId) async* {
+    final initial = _inspectionsBox.get(inspectionId);
+    if (initial == null) {
+      throw const AppException(AppErrorCode.inspectionNotFound);
+    }
+    yield initial;
+
+    await for (final event in _inspectionsBox.watch(key: inspectionId)) {
+      final updated = event.value as InspectionModel?;
+      if (updated == null) {
+        throw const AppException(AppErrorCode.inspectionNotFound);
+      }
+      yield updated;
+    }
+  }
 }

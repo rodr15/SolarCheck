@@ -6,4 +6,5 @@ abstract interface class InspectionsRepository {
   Future<List<Inspection>> getByProjectId(String projectId);
   Future<Inspection> getLastInspectionByProjectId(String projectId);
   Stream<void> watchInspectionsChanges();
+  Stream<Inspection> watchInspection(String inspectionId);
 }
