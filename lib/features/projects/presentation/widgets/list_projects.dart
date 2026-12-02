@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:solar_check/features/projects/data/models/validation.status.dart';
 import 'package:solar_check/features/projects/domain/entities/project_list_item.dart';
 import 'package:solar_check/features/projects/presentation/bloc/projects_bloc/projects.bloc.dart';
-import 'package:solar_check/features/projects/presentation/routes/routes/projects.route.dart';
+import 'package:solar_check/features/projects/presentation/routes/projects.route.dart';
 import 'package:solar_check/features/projects/presentation/widgets/title_with_subtitle.dart';
 import 'package:solar_check/features/projects/presentation/widgets/validate_status_chip.dart';
 

@@ -1,24 +1,9 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:solar_check/features/auth/presentation/bloc/auth/auth.bloc.dart';
 
 class AuthScreen extends StatelessWidget {
   const AuthScreen({super.key});
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        body: BlocListener<AuthBloc, AuthState>(
-      listener: (context, state) {
-        state.whenOrNull(
-          error: (error) {
-            /* [ASRF] TODO: Here navigate to register user */
-          },
-          success: (error) {
-            /* [ASRF] TODO: Here navigate to landing */
-          },
-        );
-      },
-      child: Center(child: CircularProgressIndicator()),
-    ));
+    return Scaffold(body: Center(child: CircularProgressIndicator()));
   }
 }

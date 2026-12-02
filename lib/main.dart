@@ -16,9 +16,13 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await configureDependencies();
   Bloc.observer = getIt<AppBlocObserver>();
+
+  final authBloc = getIt<AuthBloc>();
+  authBloc.add(AuthEvent.load());
+
   runApp(
-    BlocProvider(
-      create: (_) => getIt<AuthBloc>()..add(AuthEvent.load()),
+    BlocProvider.value(
+      value: authBloc,
       child: const App(),
     ),
   );

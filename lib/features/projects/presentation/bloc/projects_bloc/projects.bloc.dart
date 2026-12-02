@@ -25,7 +25,10 @@ class ProjectsBloc extends Bloc<ProjectsEvent, ProjectsState> {
   ) async {
     emit(ProjectsState.loading());
     await emit.forEach<List<ProjectListItem>>(_watchProjects.call(),
-        onData: (List<ProjectListItem> items) => ProjectsState.success(items),
+        onData: (List<ProjectListItem> items) {
+          if (items.isEmpty) return ProjectsState.empty();
+          return ProjectsState.success(items);
+        },
         onError: (error, _) => ProjectsState.error(error.toString()));
   }
 }

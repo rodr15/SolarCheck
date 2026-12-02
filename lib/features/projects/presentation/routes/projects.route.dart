@@ -7,41 +7,20 @@ import 'package:solar_check/features/projects/presentation/screens/screens.dart'
 
 part 'projects.route.g.dart';
 
-@TypedGoRoute<LandingRoute>(
-  path: '/landing',
+@TypedGoRoute<ProjectsRoute>(
+  path: '/projects',
   routes: [
-    TypedGoRoute<CreateProjectRoute>(path: '/create'),
-    TypedGoRoute<ProjectsRoute>(
-      path: 'projects',
+    TypedGoRoute<CreateProjectRoute>(path: 'create'),
+    TypedGoRoute<InspectionResumeRoute>(
+      path: ':projectId/resume',
       routes: [
-        TypedGoRoute<InspectionResumeRoute>(
-          path: ':projectId/resume',
-          routes: [
-            TypedGoRoute<InspectionQuestionaryRoute>(
-              path: 'questionary',
-            ),
-          ],
+        TypedGoRoute<InspectionQuestionaryRoute>(
+          path: 'questionary',
         ),
       ],
     ),
   ],
 )
-class LandingRoute extends GoRouteData with $LandingRoute {
-  const LandingRoute();
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      const LandingScreen();
-}
-
-class CreateProjectRoute extends GoRouteData with $CreateProjectRoute {
-  const CreateProjectRoute();
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      const CreateProjectScreen();
-}
-
 class ProjectsRoute extends GoRouteData with $ProjectsRoute {
   const ProjectsRoute();
 
@@ -52,6 +31,14 @@ class ProjectsRoute extends GoRouteData with $ProjectsRoute {
       child: const ProjectsScreen(),
     );
   }
+}
+
+class CreateProjectRoute extends GoRouteData with $CreateProjectRoute {
+  const CreateProjectRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const CreateProjectScreen();
 }
 
 class InspectionResumeRoute extends GoRouteData with $InspectionResumeRoute {

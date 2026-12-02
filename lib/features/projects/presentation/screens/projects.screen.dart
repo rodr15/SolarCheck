@@ -8,19 +8,21 @@ class ProjectsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Projects')),
-      body: BlocBuilder<ProjectsBloc, ProjectsState>(
-        builder: (context, state) {
-          return switch (state) {
-            ProjectsInitial() => const SizedBox.shrink(),
-            ProjectsLoading() =>
-              const Center(child: CircularProgressIndicator()),
-            ProjectsEmpty() => LandingEmptyProjects(),
-            ProjectsError(:final message) =>
-              Center(child: Text('Error: $message')),
-            ProjectsSuccess() => const Center(child: Text('Projects cargado')),
-          };
-        },
+      body: SafeArea(
+        child: BlocBuilder<ProjectsBloc, ProjectsState>(
+          builder: (context, state) {
+            return switch (state) {
+              ProjectsInitial() => const SizedBox.shrink(),
+              ProjectsLoading() =>
+                const Center(child: CircularProgressIndicator()),
+              ProjectsEmpty() => LandingEmptyProjects(),
+              ProjectsError(:final message) =>
+                Center(child: Text('Error: $message')),
+              ProjectsSuccess() =>
+                const Center(child: Text('Projects cargado')),
+            };
+          },
+        ),
       ),
     );
   }

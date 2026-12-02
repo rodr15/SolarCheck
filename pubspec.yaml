@@ -24,6 +24,7 @@ dependencies:
   formz: ^0.8.1
   uuid: ^4.6.0
   logger: ^2.8.0
+  google_fonts: ^9.0.0
 
 dev_dependencies:
   flutter_test:
