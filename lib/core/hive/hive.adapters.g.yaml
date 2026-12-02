@@ -53,5 +53,3 @@ types:
         index: 1
       type:
         index: 2
-      inspectionIds:
-        index: 3

@@ -1,13 +1,18 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:solar_check/features/projects/data/models/project_type.dart';
+import 'package:uuid/uuid.dart';
 
 part 'project.entity.freezed.dart';
 
 @freezed
-abstract class ProjectEntity with _$ProjectEntity {
-  const factory ProjectEntity({
-    required String projectId,
-    required String name,
-    required String type,
-    required List<String> inspectionIds,
-  }) = _ProjectEntity;
+class Project with _$Project {
+  final String projectId;
+  final String name;
+  final ProjectType type;
+
+  Project({
+    String? projectId,
+    required this.name,
+    required this.type,
+  }) : projectId = projectId ?? Uuid().v4();
 }

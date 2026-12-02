@@ -1,6 +1,7 @@
 import 'package:injectable/injectable.dart';
 import 'package:solar_check/core/errors/errors.dart';
 import 'package:solar_check/features/projects/data/datasources/local/inspections.local.datasource.dart';
+import 'package:solar_check/features/projects/data/models/inspection.model.dart';
 import 'package:solar_check/features/projects/domain/entities/inspection.entity.dart';
 import 'package:solar_check/features/projects/domain/repositories/inspections.repository.dart';
 
@@ -43,5 +44,10 @@ class InspectionsRepositoryImpl implements InspectionsRepository {
   @override
   Stream<void> watchInspectionsChanges() {
     return _dataSource.watchInspectionsChanges();
+  }
+
+  @override
+  Future<void> saveInspection(Inspection inspection) async {
+    await _dataSource.save(InspectionModel.fromEntity(inspection));
   }
 }

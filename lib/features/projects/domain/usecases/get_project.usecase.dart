@@ -8,7 +8,7 @@ class GetProjectUseCase {
 
   GetProjectUseCase(this._repository);
 
-  Future<ProjectEntity> call(String id) {
+  Future<Project> call(String id) {
     return _repository.getProjectById(id);
   }
 }

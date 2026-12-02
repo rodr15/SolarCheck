@@ -5,8 +5,10 @@ enum AppErrorCode {
   projectNameRequired,
   projectNotFound,
   inspectionNotFound,
+  inspectionNotCreated,
   invalidCatalogJson,
   storageFailure,
+  unkown,
 }
 
 class AppException implements Exception {

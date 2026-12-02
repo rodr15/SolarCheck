@@ -8,7 +8,7 @@ class GetAllProjectUseCase {
 
   GetAllProjectUseCase(this._repository);
 
-  Future<List<ProjectEntity>> call() {
+  Future<List<Project>> call() {
     return _repository.getAllProjects();
   }
 }

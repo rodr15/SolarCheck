@@ -12,4 +12,7 @@ class ProjectLocalDataSource {
   Future<ProjectModel?> getById(String id) async => _projectBox.get(id);
   Future<List<ProjectModel>> getAllProjects() async =>
       _projectBox.values.toList();
+
+  Future<void> save(ProjectModel project) async =>
+      _projectBox.put(project.projectId, project);
 }

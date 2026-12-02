@@ -1,0 +1,427 @@
+[
+    {
+        "section": "DOCUMENTACION",
+        "items": [
+            {
+                "item": "CONTRATO",
+                "couldHaveComments": true
+            },
+            {
+                "item": "DIAGRAMA UNIFILAR",
+                "couldHaveComments": true
+            },
+            {
+                "item": "DIAGRAMA DE STRING",
+                "couldHaveComments": true
+            },
+            {
+                "item": "PRUEBAS CALIDAD",
+                "couldHaveComments": true
+            },
+            {
+                "item": "MANUAL DE OPERACIÓN MANTENIMIENTO",
+                "couldHaveComments": true
+            },
+            {
+                "item": "CURVAS IV",
+                "couldHaveComments": true
+            },
+            {
+                "item": "TERMOGRAFIAS",
+                "couldHaveComments": true
+            },
+            {
+                "item": "CREDENCIALES Y ACCESOS",
+                "couldHaveComments": true
+            },
+            {
+                "item": "PRUEBAS PR",
+                "couldHaveComments": true
+            },
+            {
+                "item": "GARANTIAS",
+                "couldHaveComments": true
+            },
+            {
+                "item": "RETIE",
+                "couldHaveComments": true
+            },
+            {
+                "item": "POLIZAS Y SEGUROS",
+                "couldHaveComments": true
+            },
+            {
+                "item": "CERTIFICADOS DE CALIBRACION",
+                "couldHaveComments": true
+            },
+            {
+                "item": "CONTACTOS",
+                "couldHaveComments": true
+            }
+        ]
+    },
+    {
+        "section": "CAMPO GENERAL",
+        "items": [
+            {
+                "section": "GENERALES",
+                "items": [
+                    {
+                        "item": "ACCESOS SITIO",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "SEÑALIZACION SEGURIDAD",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "ESTADO DE CUBIERTA",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "VEGETACION",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "CERCADO Y PORTONES",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "GABINETE LLAVES DEL PROYECTO",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "ORDEN Y LIMPIEZA",
+                        "couldHaveComments": true
+                    }
+                ]
+            },
+            {
+                "section": "MODULOS",
+                "items": [
+                    {
+                        "item": "SUCIEDAD EN MODULOS",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "HOTSPOTS",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "SOMBRAS",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "CORROSION ESTRUTURA",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "ALINEACION",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "ESTADO DE CONECTORES",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "ORDEN DE CABLEADO",
+                        "couldHaveComments": true
+                    }
+                ]
+            },
+            {
+                "section": "TRACKER",
+                "items": [
+                    {
+                        "item": "ESTADO ACTUADORES",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "COMUNICACIÓN",
+                        "couldHaveComments": true
+                    }
+                ]
+            },
+            {
+                "section": "INVERSORES",
+                "items": [
+                    {
+                        "item": "ESTADO DE CABLEADO",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "BASE DE INVERSOR",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "LIMPIEZA Y CONDICIONES",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "ALARMAS ACTIVA",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "EQUIPOS OPERATIVOS",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "COMUNICACIÓN CON SISTEMA DE MONITOREO",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "MARQUILLA EN CABLEADO",
+                        "couldHaveComments": true
+                    }
+                ]
+            },
+            {
+                "section": "ESTACION METEOROLOGICA",
+                "items": [
+                    {
+                        "item": "ACCESO",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "SOMBRAS",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "LIMPIEZA Y CONDICIONES",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "COMUNICACIÓN",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "ESTADO PIRANOMETRO",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "ESTADO TEMPERATURA MOD",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "ESTADO TEMPERATURA AMB",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "ESTADO CABLEADO",
+                        "couldHaveComments": true
+                    }
+                ]
+            },
+            {
+                "section": "PROTECCIONES",
+                "items": [
+                    {
+                        "item": "ESTADO DE DPS",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "ESTADO BATERIA",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "ESTADO BREAKERS",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "CONTINUIDAD Y CONEXIONES",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "COMUNICACIÓN",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "DATALOGGER OPERATIVO",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "CONECTIVIDAD ACTIVA",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "ESTADO ROUTER",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "CALIDAD DE SEÑAL",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "ESTACION METEOROLOGICA COMUNICANDO",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "MEDIDOR",
+                        "couldHaveComments": true
+                    }
+                ]
+            },
+            {
+                "section": "CCTV",
+                "items": [
+                    {
+                        "item": "INSTALACION DE CAMARAS",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "COMUNICACIÓN DE CAMARAS",
+                        "couldHaveComments": true
+                    }
+                ]
+            },
+            {
+                "section": "HSE",
+                "items": [
+                    {
+                        "item": "EXTINTONRES VIGENTES",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "EXTINTONRES BUEN ACCESO",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "RIESGOS ELECTRICOS",
+                        "couldHaveComments": true
+                    }
+                ]
+            },
+            {
+                "section": "DRENAJES",
+                "items": [
+                    {
+                        "item": "CARCAVAS DE SOCAVACION",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "CEMENTACION",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "ACUMULACION DE AGUA O ENCHARCAMIENTO",
+                        "couldHaveComments": true
+                    }
+                ]
+            },
+            {
+                "section": "AUXILIARES",
+                "items": [
+                    {
+                        "item": "UPS",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "TIEMPO DE AUTONOMIA",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "SISTEMA AUXILIAR ENERIZADO",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "MONITOREO CON ALIMENTACION",
+                        "couldHaveComments": true
+                    }
+                ]
+            },
+            {
+                "section": "MEDIA TENSION",
+                "items": [
+                    {
+                        "item": "CENTRO TRANFORMACION",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "CONDICIONES GENERALES",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "VENTILACION ADECUADA",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "LIMPIEZA Y CONDICIONES",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "TRANSFORMADOR",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "PRESENCIA DE FUGAS",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "NIVEL ACEITE",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "TEMPERATURA ADECUADA",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "PROTECCIONES MT",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "ESTADO RELES",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "PARAMETROS CORRECTOS",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "EVENTOS Ó FALLAS",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "FUNCIONAMIENTO",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "CELDAS MT",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "CONDICIONES ADECUADAS",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "ETIQUETADO",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "ESTADO DEL CABLEADO",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "CTS/PTS",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "ESTADO GENERAL",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "IDENTIFICACION DE LUGAR",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "PUESTAS A TIERRA",
+                        "couldHaveComments": true
+                    },
+                    {
+                        "item": "ESTADO GENERAL",
+                        "couldHaveComments": true
+                    }
+                ]
+            }
+        ]
+    }
+]

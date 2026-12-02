@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:solar_check/features/projects/data/models/project_type.dart';
 import 'package:solar_check/features/projects/domain/entities/project.entity.dart';
 
 part 'project.model.freezed.dart';
@@ -12,23 +13,20 @@ abstract class ProjectModel with _$ProjectModel {
     @JsonKey(name: 'projectId') required String projectId,
     @JsonKey(name: 'name') required String name,
     @JsonKey(name: 'type') required String type,
-    @Default([]) List<String> inspectionIds,
   }) = _ProjectModel;
 
   factory ProjectModel.fromJson(Map<String, dynamic> json) =>
       _$ProjectModelFromJson(json);
 
-  ProjectEntity toEntity() => ProjectEntity(
+  Project toEntity() => Project(
         projectId: projectId,
         name: name,
-        type: type,
-        inspectionIds: inspectionIds,
+        type: ProjectTypeExtension.fromText(type),
       );
 
-  factory ProjectModel.fromEntity(ProjectEntity entity) => ProjectModel(
+  factory ProjectModel.fromEntity(Project entity) => ProjectModel(
         projectId: entity.projectId,
         name: entity.name,
-        type: entity.type,
-        inspectionIds: entity.inspectionIds,
+        type: entity.type.toString(),
       );
 }

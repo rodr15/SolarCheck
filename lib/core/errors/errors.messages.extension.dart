@@ -12,6 +12,8 @@ extension AppErrorCodeMessage on AppErrorCode {
       AppErrorCode.inspectionNotFound => t.errors.inspectionNotFound,
       AppErrorCode.invalidCatalogJson => t.errors.invalidCatalogJson,
       AppErrorCode.storageFailure => t.errors.storageFailure,
+      AppErrorCode.inspectionNotCreated => t.errors.inspectionNotCreated,
+      AppErrorCode.unkown => t.errors.unknown,
     };
   }
 }

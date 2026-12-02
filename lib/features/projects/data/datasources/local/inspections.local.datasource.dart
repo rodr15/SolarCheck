@@ -24,4 +24,7 @@ class InspectionLocalDataSource {
   }
 
   Stream<void> watchInspectionsChanges() => _inspectionsBox.watch().map((_) {});
+
+  Future<void> save(InspectionModel inspection) =>
+      _inspectionsBox.put(inspection.inspectionId, inspection);
 }

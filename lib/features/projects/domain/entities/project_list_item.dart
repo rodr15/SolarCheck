@@ -6,17 +6,17 @@ import 'package:solar_check/features/projects/domain/entities/project.entity.dar
 
 class ProjectListItem {
   const ProjectListItem(
-      {required ProjectEntity project, required Inspection inspection})
+      {required Project project, required Inspection inspection})
       : _project = project,
         _inspection = inspection;
 
-  final ProjectEntity _project;
+  final Project _project;
   final Inspection _inspection;
 
   DateTime get lastUpdated => _inspection.updatedAt;
   InspectionProgress get progress =>
       InspectionProgress(inspection: _inspection);
-  ProjectEntity get project => _project;
+  Project get project => _project;
   Map<ValidationStatus, int> get inspectionValidation =>
       _inspection.getValidationStatusQty();
 }

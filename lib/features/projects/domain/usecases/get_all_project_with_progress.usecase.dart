@@ -32,7 +32,7 @@ class GetAllProjectsWithProgressUseCase {
     }
   }
 
-  Future<ProjectListItem> _toProjectListItem(ProjectEntity project) async {
+  Future<ProjectListItem> _toProjectListItem(Project project) async {
     try {
       final inspection = await _inspectionsRepository
           .getLastInspectionByProjectId(project.projectId);

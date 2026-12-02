@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:solar_check/core/di/injection.dart';
+import 'package:solar_check/features/projects/presentation/bloc/create_project_bloc/create_project.bloc.dart';
 import 'package:solar_check/features/projects/presentation/bloc/projects_bloc/projects.bloc.dart';
 import 'package:solar_check/features/projects/presentation/screens/screens.dart';
 
@@ -37,8 +38,12 @@ class CreateProjectRoute extends GoRouteData with $CreateProjectRoute {
   const CreateProjectRoute();
 
   @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      const CreateProjectScreen();
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (_) => getIt<CreateProjectBloc>(),
+      child: const CreateProjectScreen(),
+    );
+  }
 }
 
 class InspectionResumeRoute extends GoRouteData with $InspectionResumeRoute {

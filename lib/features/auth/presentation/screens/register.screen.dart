@@ -50,10 +50,10 @@ class RegisterScreen extends StatelessWidget {
                         onChanged: (value) =>
                             bloc.add(RegisterEvent.nameChanged(value)),
                         decoration: InputDecoration(
-                          labelText: t.inputs.name.label,
-                          hintText: t.inputs.name.hintText,
+                          labelText: t.register.inputs.name.label,
+                          hintText: t.register.inputs.name.hintText,
                           errorText: state.name.displayError != null
-                              ? t.inputs.name.errorText
+                              ? t.register.inputs.name.errorText
                               : null,
                           border: const OutlineInputBorder(),
                         ),
@@ -63,10 +63,10 @@ class RegisterScreen extends StatelessWidget {
                             bloc.add(RegisterEvent.emailChanged(value)),
                         keyboardType: TextInputType.emailAddress,
                         decoration: InputDecoration(
-                          labelText: t.inputs.email.label,
-                          hintText: t.inputs.email.hintText,
+                          labelText: t.register.inputs.email.label,
+                          hintText: t.register.inputs.email.hintText,
                           errorText: state.email.displayError != null
-                              ? t.inputs.email.errorText
+                              ? t.register.inputs.email.errorText
                               : null,
                           border: const OutlineInputBorder(),
                         ),
@@ -90,7 +90,7 @@ class RegisterScreen extends StatelessWidget {
                             ),
                           )
                         : Text(
-                            t.buttons.saveAndContinue,
+                            t.register.buttons.saveAndContinue,
                             style: TextStyle(fontSize: 16),
                           ),
                   ),
