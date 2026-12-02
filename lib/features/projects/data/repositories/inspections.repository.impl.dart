@@ -1,0 +1,47 @@
+import 'package:injectable/injectable.dart';
+import 'package:solar_check/core/errors/errors.dart';
+import 'package:solar_check/features/projects/data/datasources/local/inspections.local.datasource.dart';
+import 'package:solar_check/features/projects/domain/entities/inspection.entity.dart';
+import 'package:solar_check/features/projects/domain/repositories/inspections.repository.dart';
+
+@Injectable(as: InspectionsRepository)
+class InspectionsRepositoryImpl implements InspectionsRepository {
+  final InspectionLocalDataSource _dataSource;
+
+  InspectionsRepositoryImpl({required InspectionLocalDataSource dataSource})
+      : _dataSource = dataSource;
+
+  @override
+  Future<Inspection> getById(String id) async {
+    try {
+      return (await _dataSource.getById(id))!.toEntity();
+    } catch (e) {
+      throw AppException(AppErrorCode.inspectionNotFound, detail: e.toString());
+    }
+  }
+
+  @override
+  Future<List<Inspection>> getByProjectId(String projectId) async {
+    try {
+      final list = await _dataSource.getByProjectId(projectId);
+      return list.map((i) => i.toEntity()).toList();
+    } catch (e) {
+      throw AppException(AppErrorCode.inspectionNotFound, detail: e.toString());
+    }
+  }
+
+  @override
+  Future<Inspection> getLastInspectionByProjectId(String projectId) async {
+    try {
+      return (await _dataSource.getLastInspectionByProjectId(projectId))!
+          .toEntity();
+    } catch (e) {
+      throw AppException(AppErrorCode.inspectionNotFound, detail: e.toString());
+    }
+  }
+
+  @override
+  Stream<void> watchInspectionsChanges() {
+    return _dataSource.watchInspectionsChanges();
+  }
+}
