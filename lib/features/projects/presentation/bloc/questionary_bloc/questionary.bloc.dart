@@ -76,10 +76,7 @@ class QuestionaryBloc extends Bloc<QuestionaryEvent, QuestionaryState> {
       comments: event.comments,
     );
 
-    _inspection = _inspection.updateSectionItem(
-      previousItem: currentItem,
-      updatedItem: updatedItem,
-    );
+    _inspection = _inspection.updateSectionItem(updatedItem: updatedItem);
 
     _items = _inspection.getAllFlattenItems();
 

@@ -16,6 +16,22 @@ abstract class Section extends SectionEntry with _$Section {
     required List<SectionEntry> items,
   }) = _Section;
 
+  Section replaceItem(SectionItem updatedItem, {String currentParent = ''}) {
+    return copyWith(
+      items: items.map((entry) {
+        if (entry is SectionItem &&
+            entry.title == updatedItem.title &&
+            currentParent == updatedItem.parentTitle) {
+          return updatedItem;
+        }
+        if (entry is Section) {
+          return entry.replaceItem(updatedItem, currentParent: entry.title);
+        }
+        return entry;
+      }).toList(),
+    );
+  }
+
   List<SectionItem> getFlattenItems({String? parent}) {
     List<SectionItem> flattenItems = [];
 
