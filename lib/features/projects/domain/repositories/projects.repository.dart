@@ -1,4 +1,4 @@
-import '../entities/project.entity.dart';
+import 'package:solar_check/features/projects/domain/entities/project.entity.dart';
 
 abstract class ProjectRepository {
   Future<Project> getProjectById(String id);

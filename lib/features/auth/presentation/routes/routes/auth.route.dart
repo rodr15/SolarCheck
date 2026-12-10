@@ -1,5 +1,5 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:solar_check/features/auth/presentation/screens/auth.screen.dart';
 import 'package:solar_check/features/auth/presentation/screens/register.screen.dart';
 

@@ -14,5 +14,5 @@ class Project with _$Project {
     String? projectId,
     required this.name,
     required this.type,
-  }) : projectId = projectId ?? Uuid().v4();
+  }) : projectId = projectId ?? const Uuid().v4();
 }

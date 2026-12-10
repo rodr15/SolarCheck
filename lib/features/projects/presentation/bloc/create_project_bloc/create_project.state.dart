@@ -12,5 +12,5 @@ sealed class CreateProjectState with _$CreateProjectState, FormzMixin {
   }) = _RegisterProjectState;
 
   @override
-  List<FormzInput> get inputs => [name, type];
+  List<FormzInput<dynamic, dynamic>> get inputs => [name, type];
 }

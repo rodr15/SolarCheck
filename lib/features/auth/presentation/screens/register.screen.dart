@@ -19,7 +19,7 @@ class RegisterScreen extends StatelessWidget {
           child: BlocConsumer<RegisterBloc, RegisterState>(
             listener: (context, state) {
               if (state.status.isSuccess) {
-                context.read<AuthBloc>().add(AuthEvent.load());
+                context.read<AuthBloc>().add(const AuthEvent.load());
               }
             },
             builder: (context, state) {
@@ -91,7 +91,7 @@ class RegisterScreen extends StatelessWidget {
                           )
                         : Text(
                             t.register.buttons.saveAndContinue,
-                            style: TextStyle(fontSize: 16),
+                            style: const TextStyle(fontSize: 16),
                           ),
                   ),
                 ],

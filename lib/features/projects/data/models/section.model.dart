@@ -105,5 +105,11 @@ abstract class SectionItemModel extends SectionEntryModel
 
 List<SectionEntryModel> _entriesFromJson(dynamic rawItems) {
   if (rawItems is! List) return [];
-  return rawItems.map((e) => SectionEntryModel.fromJson(e)).toList();
+
+  return rawItems
+      .whereType<Map<String, dynamic>>()
+      .map(
+        (item) => SectionEntryModel.fromJson(item),
+      )
+      .toList();
 }

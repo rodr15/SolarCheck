@@ -28,7 +28,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       final user = await _getUserUseCase.call();
 
       if (user == null) {
-        emit(AuthState.empty());
+        emit(const AuthState.empty());
         return;
       }
       emit(AuthState.success(user));

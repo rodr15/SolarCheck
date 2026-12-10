@@ -4,7 +4,7 @@ class TitleWithSubtitle extends StatelessWidget {
   final String title;
   final IconData? titleIcon;
   final String subTitle;
-  final Function()? subTitleOnPressed;
+  final VoidCallback? subTitleOnPressed;
 
   const TitleWithSubtitle({
     super.key,
@@ -26,9 +26,9 @@ class TitleWithSubtitle extends StatelessWidget {
                 titleIcon,
                 size: 18,
                 color: Theme.of(context).colorScheme.primary,
-              )
+              ),
             ],
-            SizedBox(
+            const SizedBox(
               width: 10,
             ),
             Text(
@@ -49,7 +49,7 @@ class TitleWithSubtitle extends StatelessWidget {
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
                       color: Theme.of(context).colorScheme.primary,
                     ),
-              )
+              ),
       ],
     );
   }

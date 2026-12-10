@@ -16,7 +16,7 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
 
   RegisterBloc({required SaveUserUseCase saveRegisterUseCase})
       : _saveUserUseCase = saveRegisterUseCase,
-        super(RegisterState()) {
+        super(const RegisterState()) {
     on<_NameChanged>(_onNameChanged);
     on<_EmailChanged>(_onEmailChanged);
     on<_FormSubmitted>(_onFormSubmitted);

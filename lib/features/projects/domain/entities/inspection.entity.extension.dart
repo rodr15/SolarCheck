@@ -9,7 +9,7 @@ extension InspectionUpdateX on Inspection {
     return copyWith(
         inspectionAnswers: inspectionAnswers
             .map((section) => section.replaceItem(updatedItem))
-            .toList());
+            .toList(),);
   }
 
   List<SectionItem> getAllFlattenItems() {

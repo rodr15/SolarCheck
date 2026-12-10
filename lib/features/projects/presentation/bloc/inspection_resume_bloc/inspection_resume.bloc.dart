@@ -30,7 +30,7 @@ class InspectionResumeBloc
     Emitter<InspectionResumeState> emit,
   ) async {
     emit(const InspectionResumeState.loading());
-    String inspectionId = event.inspectionId ??
+    final String inspectionId = event.inspectionId ??
         (await _getLastInspection.call(event.projectId!)).inspectionId;
 
     await emit.forEach<Inspection>(

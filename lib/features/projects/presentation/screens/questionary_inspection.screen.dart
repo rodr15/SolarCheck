@@ -13,7 +13,7 @@ class InspectionQuestionaryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return const Scaffold(
       body: SafeArea(child: CalificationContent()),
     );
   }
@@ -58,7 +58,7 @@ class _CalificationContentState extends State<CalificationContent> {
               _commentsController.text = item.comments!;
             }
           },
-          finish: () => ProjectsRoute().go(context),
+          finish: () => const ProjectsRoute().go(context),
         );
       },
       builder: (context, state) {

@@ -11,5 +11,5 @@ sealed class RegisterState with _$RegisterState, FormzMixin {
   }) = _RegisterFormState;
 
   @override
-  List<FormzInput> get inputs => [name, email];
+  List<FormzInput<dynamic, dynamic>> get inputs => [name, email];
 }

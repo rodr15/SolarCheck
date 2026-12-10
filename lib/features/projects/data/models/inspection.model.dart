@@ -9,10 +9,10 @@ part 'inspection.model.g.dart';
 abstract class InspectionModel with _$InspectionModel {
   const InspectionModel._();
   const factory InspectionModel({
-    @JsonKey(name: "inspectionId") required String inspectionId,
-    @JsonKey(name: "projectId") required String projectId,
-    @JsonKey(name: "updatedAt") required DateTime updatedAt,
-    @JsonKey(name: "answer") required List<SectionEntryModel> answer,
+    @JsonKey(name: 'inspectionId') required String inspectionId,
+    @JsonKey(name: 'projectId') required String projectId,
+    @JsonKey(name: 'updatedAt') required DateTime updatedAt,
+    @JsonKey(name: 'answer') required List<SectionEntryModel> answer,
   }) = _InspectionModel;
 
   factory InspectionModel.fromJson(Map<String, dynamic> json) =>

@@ -16,7 +16,7 @@ class ProjectsScreen extends StatelessWidget {
               ProjectsInitial() => const SizedBox.shrink(),
               ProjectsLoading() =>
                 const Center(child: CircularProgressIndicator()),
-              ProjectsEmpty() => LandingEmptyProjects(),
+              ProjectsEmpty() => const LandingEmptyProjects(),
               ProjectsError(:final message) =>
                 Center(child: Text('Error: $message')),
               ProjectsSuccess(:final projects) =>

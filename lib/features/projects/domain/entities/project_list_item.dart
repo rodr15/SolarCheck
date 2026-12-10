@@ -6,7 +6,7 @@ import 'package:solar_check/features/projects/domain/entities/project.entity.dar
 
 class ProjectListItem {
   const ProjectListItem(
-      {required Project project, required Inspection inspection})
+      {required Project project, required Inspection inspection,})
       : _project = project,
         _inspection = inspection;
 

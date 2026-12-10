@@ -30,7 +30,7 @@ class ProjectsRoute extends GoRouteData with $ProjectsRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
-      create: (_) => getIt<ProjectsBloc>()..add(ProjectsEvent.load()),
+      create: (_) => getIt<ProjectsBloc>()..add(const ProjectsEvent.load()),
       child: const ProjectsScreen(),
     );
   }
@@ -61,8 +61,8 @@ class InspectionResumeRoute extends GoRouteData with $InspectionResumeRoute {
         ..add(InspectionResumeEvent.load(
           projectId: projectId,
           inspectionId: inspectionId,
-        )),
-      child: InspectionResumeScreen(),
+        ),),
+      child: const InspectionResumeScreen(),
     );
   }
 }
@@ -82,7 +82,7 @@ class InspectionQuestionaryRoute extends GoRouteData
     return BlocProvider(
       create: (_) =>
           getIt<QuestionaryBloc>()..add(QuestionaryEvent.started(inspectionId)),
-      child: InspectionQuestionaryScreen(),
+      child: const InspectionQuestionaryScreen(),
     );
   }
 }

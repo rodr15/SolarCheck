@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'colors.dart';
-import 'typography.dart';
+import 'package:solar_check/core/theme/colors.dart';
+import 'package:solar_check/core/theme/typography.dart';
 
 class AppTheme {
   static ThemeData get lightTheme {
@@ -15,7 +15,7 @@ class AppTheme {
         surface: AppColors.surfaceLight,
       ),
       scaffoldBackgroundColor: AppColors.backgroundLight,
-      appBarTheme: AppBarTheme(
+      appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.backgroundLight,
       ),
       textTheme: TextTheme(
@@ -43,7 +43,7 @@ class AppTheme {
           vertical: 12,
         ),
       ),
-      cardTheme: CardThemeData(
+      cardTheme: const CardThemeData(
         color: Colors.white,
       ),
     );

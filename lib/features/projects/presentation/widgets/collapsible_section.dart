@@ -57,10 +57,10 @@ class CollapsibleSectionWidget extends StatelessWidget {
                 .state
                 .whenOrNull(success: (i) => i);
 
-            InspectionQuestionaryRoute(
+            await InspectionQuestionaryRoute(
               inspectionId: inspection!.inspectionId,
               projectId: inspection.projectId,
-            ).push(context);
+            ).push<InspectionQuestionaryRoute>(context);
 
             // final inspection = context.read<InspectionResumeBloc>().state.maybeWhen(
             //       loaded: (i) => i,
@@ -80,8 +80,9 @@ class CollapsibleSectionWidget extends StatelessWidget {
             //       .read<InspectionResumeBloc>()
             //       .add(InspectionEvent.started(inspection.projectId));
             // }
-          }),
-      _ => Text('Error'),
+          },
+        ),
+      _ => const Text('Error'),
     };
   }
 }

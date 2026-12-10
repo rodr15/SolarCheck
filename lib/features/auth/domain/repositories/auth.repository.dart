@@ -1,4 +1,4 @@
-import '../entities/user.entity.dart';
+import 'package:solar_check/features/auth/domain/entities/user.entity.dart';
 
 abstract class UserRepository {
   Future<UserEntity?> getUser();

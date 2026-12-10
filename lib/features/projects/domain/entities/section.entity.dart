@@ -33,7 +33,7 @@ abstract class Section extends SectionEntry with _$Section {
   }
 
   List<SectionItem> getFlattenItems({String? parent}) {
-    List<SectionItem> flattenItems = [];
+    final List<SectionItem> flattenItems = [];
 
     for (SectionEntry i in items) {
       if (i is Section) {

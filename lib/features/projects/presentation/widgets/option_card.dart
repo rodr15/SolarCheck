@@ -7,7 +7,7 @@ class OptionCard extends StatelessWidget {
   final bool isSelected;
   final bool? selectedIcon;
   final String value;
-  final Function()? onClick;
+  final VoidCallback? onClick;
   const OptionCard({
     super.key,
     required this.text,
@@ -21,11 +21,11 @@ class OptionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Color? selectedColor = isSelected
+    final Color selectedColor = isSelected
         ? color ?? Theme.of(context).primaryColor
         : Theme.of(context).hoverColor;
 
-    Color? textColor =
+    final Color? textColor =
         isSelected ? Theme.of(context).colorScheme.onPrimary : color;
 
     return InkWell(
@@ -36,7 +36,8 @@ class OptionCard extends StatelessWidget {
             ? null
             : RoundedRectangleBorder(
                 side: BorderSide(color: color!),
-                borderRadius: BorderRadiusGeometry.circular(10)),
+                borderRadius: BorderRadiusGeometry.circular(10),
+              ),
         child: Padding(
           padding: const EdgeInsets.all(10.0),
           child: Row(
@@ -46,13 +47,14 @@ class OptionCard extends StatelessWidget {
                 spacing: 10,
                 children: [
                   Container(
-                    padding: EdgeInsets.all(7),
+                    padding: const EdgeInsets.all(7),
                     decoration: BoxDecoration(
-                        color: selectedColor,
-                        border: textColor == null
-                            ? null
-                            : BoxBorder.all(color: textColor),
-                        borderRadius: BorderRadius.circular(10)),
+                      color: selectedColor,
+                      border: textColor == null
+                          ? null
+                          : BoxBorder.all(color: textColor),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
                     child: Icon(
                       icon,
                       color: textColor,
@@ -71,8 +73,8 @@ class OptionCard extends StatelessWidget {
                 Icon(
                   Icons.check_circle_outline_outlined,
                   color: selectedColor,
-                )
-              ]
+                ),
+              ],
             ],
           ),
         ),

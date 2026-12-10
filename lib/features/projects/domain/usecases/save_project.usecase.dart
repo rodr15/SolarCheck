@@ -1,6 +1,6 @@
 import 'package:injectable/injectable.dart';
-import '../entities/project.entity.dart';
-import '../repositories/projects.repository.dart';
+import 'package:solar_check/features/projects/domain/entities/project.entity.dart';
+import 'package:solar_check/features/projects/domain/repositories/projects.repository.dart';
 
 @injectable
 class SaveProjectUseCase {

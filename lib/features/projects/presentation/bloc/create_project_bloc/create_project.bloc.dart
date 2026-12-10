@@ -50,7 +50,7 @@ class CreateProjectBloc extends Bloc<CreateProjectEvent, CreateProjectState> {
       emit(state.copyWith(
         status: FormzSubmissionStatus.success,
         projectId: project.projectId,
-      ));
+      ),);
     } catch (e) {
       emit(state.copyWith(status: FormzSubmissionStatus.failure));
     }

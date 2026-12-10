@@ -23,7 +23,7 @@ class StepCard extends StatelessWidget {
       onTap: onTap,
       child: Card(
         child: Container(
-          margin: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+          margin: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: sideExtraContent != null
@@ -32,7 +32,7 @@ class StepCard extends StatelessWidget {
             children: [
               if (stepNumber != null && stepNumber!.isNotEmpty)
                 Container(
-                  padding: EdgeInsets.symmetric(vertical: 3, horizontal: 6),
+                  padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 6),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(5),
                     color: Theme.of(context).highlightColor,
@@ -48,7 +48,7 @@ class StepCard extends StatelessWidget {
                 ),
               Flexible(
                 child: Container(
-                  margin: EdgeInsets.symmetric(horizontal: 10),
+                  margin: const EdgeInsets.symmetric(horizontal: 10),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,12 +65,12 @@ class StepCard extends StatelessWidget {
                           subtitle!,
                           style: Theme.of(context).textTheme.bodyMedium,
                         ),
-                      if (bottomExtracontent != null) ...[bottomExtracontent!]
+                      if (bottomExtracontent != null) ...[bottomExtracontent!],
                     ],
                   ),
                 ),
               ),
-              if (sideExtraContent != null) sideExtraContent!
+              if (sideExtraContent != null) sideExtraContent!,
             ],
           ),
         ),

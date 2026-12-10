@@ -37,13 +37,15 @@ class ProjectsBloc extends Bloc<ProjectsEvent, ProjectsState> {
     _Load event,
     Emitter<ProjectsState> emit,
   ) async {
-    emit(ProjectsState.loading());
-    await emit.forEach<List<ProjectListItem>>(_watchProjects.call(),
-        onData: (List<ProjectListItem> items) {
-          if (items.isEmpty) return ProjectsState.empty();
-          return ProjectsState.success(items);
-        },
-        onError: (error, _) => ProjectsState.error(error.toString()));
+    emit(const ProjectsState.loading());
+    await emit.forEach<List<ProjectListItem>>(
+      _watchProjects.call(),
+      onData: (List<ProjectListItem> items) {
+        if (items.isEmpty) return const ProjectsState.empty();
+        return ProjectsState.success(items);
+      },
+      onError: (error, _) => ProjectsState.error(error.toString()),
+    );
   }
 
   Future<void> _onDownload(_Download event, Emitter<ProjectsState> emit) async {
@@ -51,7 +53,7 @@ class ProjectsBloc extends Bloc<ProjectsEvent, ProjectsState> {
 
     try {
       final inspection = await _lastInpsectionUseCase.call(project.projectId);
-      _download.call(inspection);
+      await _download.call(inspection);
     } catch (e) {
       emit(ProjectsState.error(e.toString()));
     }
@@ -62,7 +64,7 @@ class ProjectsBloc extends Bloc<ProjectsEvent, ProjectsState> {
 
     try {
       final inspection = await _lastInpsectionUseCase.call(project.projectId);
-      _share.call(inspection);
+      await _share.call(inspection);
     } catch (e) {
       emit(ProjectsState.error(e.toString()));
     }

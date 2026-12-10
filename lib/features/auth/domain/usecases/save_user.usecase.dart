@@ -1,6 +1,6 @@
 import 'package:injectable/injectable.dart';
-import '../entities/user.entity.dart';
-import '../repositories/auth.repository.dart';
+import 'package:solar_check/features/auth/domain/entities/user.entity.dart';
+import 'package:solar_check/features/auth/domain/repositories/auth.repository.dart';
 
 @injectable
 class SaveUserUseCase {

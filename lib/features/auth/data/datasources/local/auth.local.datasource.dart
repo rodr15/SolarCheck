@@ -24,7 +24,7 @@ class UserLocalDataSource {
     final cleanEmail = user.email.trim();
 
     if (cleanName.isEmpty || cleanEmail.isEmpty) {
-      throw AppException(AppErrorCode.userNotFound);
+      throw const AppException(AppErrorCode.userNotFound);
     }
 
     await _userBox.put(

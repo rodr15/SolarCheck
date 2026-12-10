@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'colors.dart';
+import 'package:solar_check/core/theme/colors.dart';
 
 class AppTypography {
   static TextStyle headline = GoogleFonts.plusJakartaSans(

@@ -1,12 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:solar_check/app.dart';
 import 'package:solar_check/core/di/injection.dart';
 import 'package:solar_check/core/observers/bloc.observer.dart';
 import 'package:solar_check/features/auth/presentation/bloc/auth/auth.bloc.dart';
-
-import 'app.dart';
-import 'flavors.dart';
+import 'package:solar_check/flavors.dart';
 
 void main() async {
   F.appFlavor = Flavor.values.firstWhere(
@@ -19,7 +18,7 @@ void main() async {
   Bloc.observer = getIt<AppBlocObserver>();
 
   final authBloc = getIt<AuthBloc>();
-  authBloc.add(AuthEvent.load());
+  authBloc.add(const AuthEvent.load());
 
   runApp(
     BlocProvider.value(

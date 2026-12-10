@@ -17,7 +17,7 @@ class LandingEmptyProjects extends StatelessWidget {
           width: double.infinity,
           height: 300,
           child: Card(
-            margin: EdgeInsets.all(20),
+            margin: const EdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -55,32 +55,32 @@ class LandingEmptyProjects extends StatelessWidget {
                   ],
                 ),
                 ElevatedButton(
-                    onPressed: () => CreateProjectRoute().go(context),
-                    child: Row(
+                    onPressed: () => const CreateProjectRoute().go(context),
+                    child: const Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(Icons.add_outlined),
                         Text('Crea nuevo proyecto'),
                       ],
-                    )),
+                    ),),
               ],
             ),
           ),
         ),
         Container(
-          margin: EdgeInsets.all(10),
+          margin: const EdgeInsets.all(10),
           child: Column(
             children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Flujo rápido en 3 pasos'),
+                  const Text('Flujo rápido en 3 pasos'),
                   Text('Guia rapida',
                       style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                          color: Theme.of(context).colorScheme.primary)),
+                          color: Theme.of(context).colorScheme.primary,),),
                 ],
               ),
-              StepCard(
+              const StepCard(
                 stepNumber: '1',
                 title: 'Crea el proyecto',
                 subtitle: 'Inicia el proyecto y el tipo',
@@ -95,9 +95,9 @@ class LandingEmptyProjects extends StatelessWidget {
                     runSpacing: 2,
                     children: ValidationStatus.values
                         .map((s) => ValidateStatusChip(status: s))
-                        .toList()),
+                        .toList(),),
               ),
-              StepCard(
+              const StepCard(
                 stepNumber: '3',
                 title: 'Exporta el excel',
                 subtitle: 'Genera el excel y envialo directo por whatsapp',

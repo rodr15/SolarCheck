@@ -42,7 +42,7 @@ class GetAllProjectsWithProgressUseCase {
         inspection: inspection,
       );
     } catch (e) {
-      throw AppException(AppErrorCode.inspectionNotFound);
+      throw const AppException(AppErrorCode.inspectionNotFound);
     }
   }
 }

@@ -52,7 +52,7 @@ class InspectionExportImpl implements InspectionExport {
     return [
       TextCellValue('Item'),
       ...ValidationStatus.values.map((v) => TextCellValue(v.text)),
-      TextCellValue('Comentarios')
+      TextCellValue('Comentarios'),
     ];
   }
 

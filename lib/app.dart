@@ -4,7 +4,7 @@ import 'package:solar_check/core/di/injection.dart';
 import 'package:solar_check/core/router/router.dart';
 import 'package:solar_check/core/theme/theme.dart';
 
-import 'flavors.dart';
+import 'package:solar_check/flavors.dart';
 
 class App extends StatelessWidget {
   const App({super.key});

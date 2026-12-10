@@ -6,11 +6,11 @@ import 'package:solar_check/features/projects/domain/usecases/get_project.usecas
 
 @injectable
 class DownloadInspectionUseCase {
-  DownloadInspectionUseCase(
-      {required InspectionsRepository repository,
-      required FileDeliveryService fileDelivery,
-      required GetProjectUseCase getProject})
-      : _fileDelivery = fileDelivery,
+  DownloadInspectionUseCase({
+    required InspectionsRepository repository,
+    required FileDeliveryService fileDelivery,
+    required GetProjectUseCase getProject,
+  })  : _fileDelivery = fileDelivery,
         _getProject = getProject,
         _repository = repository;
   final InspectionsRepository _repository;
@@ -19,7 +19,7 @@ class DownloadInspectionUseCase {
   Future<void> call(Inspection inspection) async {
     final project = await _getProject.call(inspection.projectId);
     final exportData = await _repository.export(inspection);
-    _fileDelivery.saveBytes(
+    await _fileDelivery.saveBytes(
       bytes: exportData,
       fileName: '${project.name}.xlsx',
     );

@@ -22,7 +22,7 @@ class CreateProjectScreen extends StatelessWidget {
         },
         builder: (context, state) {
           final bloc = context.read<CreateProjectBloc>();
-          ProjectType selectedType = state.type.value;
+          final ProjectType selectedType = state.type.value;
           return SafeArea(
             child: Scaffold(
               appBar: AppBar(
@@ -56,25 +56,25 @@ class CreateProjectScreen extends StatelessWidget {
                             titleIcon: Icons.solar_power,
                             subTitle: t.required,
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 20,
                           ),
                           TextField(
                             onChanged: (name) =>
                                 bloc.add(CreateProjectEvent.nameChanged(name)),
                             decoration: InputDecoration(
-                              prefixIcon: Icon(Icons.assignment_ind),
+                              prefixIcon: const Icon(Icons.assignment_ind),
                               labelText: t.project.inputs.project.label,
                               hintText: t.project.inputs.project.hintText,
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 10,
                           ),
                           Row(
                             children: [
-                              Icon(Icons.info_outline),
-                              SizedBox(
+                              const Icon(Icons.info_outline),
+                              const SizedBox(
                                 width: 10,
                               ),
                               Flexible(
@@ -91,7 +91,7 @@ class CreateProjectScreen extends StatelessWidget {
                             titleIcon: Icons.category_outlined,
                             subTitle: t.project.base,
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 20,
                           ),
                           ...ProjectType.values.map(
@@ -113,12 +113,12 @@ class CreateProjectScreen extends StatelessWidget {
                         child: ElevatedButton(
                           onPressed: state.isValid
                               ? () => bloc.add(
-                                    CreateProjectEvent.formSubmitted(),
+                                    const CreateProjectEvent.formSubmitted(),
                                   )
                               : null,
                           child: state.status.isInProgress
                               ? CircularProgressIndicator.adaptive(
-                                  padding: EdgeInsets.all(4),
+                                  padding: const EdgeInsets.all(4),
                                   backgroundColor:
                                       Theme.of(context).colorScheme.onPrimary,
                                 )
@@ -127,7 +127,7 @@ class CreateProjectScreen extends StatelessWidget {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   spacing: 10,
                                   children: [
-                                    Icon(Icons.play_circle_fill_outlined),
+                                    const Icon(Icons.play_circle_fill_outlined),
                                     Text(t.project.buttons.initProject),
                                   ],
                                 ),

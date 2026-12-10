@@ -63,13 +63,13 @@ class ListProjects extends StatelessWidget {
                                     optionalText: '${inspectionValues[s]}',
                                     shortText: true,
                                     showTooltip: true,
-                                  ))
+                                  ),)
                               .toList(),
                         ),
                       ),
                       ElevatedButton(
                         onPressed: () async => InspectionResumeRoute(
-                                projectId: p.project.projectId)
+                                projectId: p.project.projectId,)
                             .go(context),
                         child: SizedBox(
                           width: double.infinity,
@@ -88,7 +88,7 @@ class ListProjects extends StatelessWidget {
                                   .read<ProjectsBloc>()
                                   .add(ProjectsEvent.share(p.project)),
                               label: Text(t.whatsapp),
-                              icon: Icon(Icons.message),
+                              icon: const Icon(Icons.message),
                             ),
                           ),
                           Expanded(
@@ -97,7 +97,7 @@ class ListProjects extends StatelessWidget {
                                   .read<ProjectsBloc>()
                                   .add(ProjectsEvent.download(p.project)),
                               label: Text(t.save),
-                              icon: Icon(Icons.save),
+                              icon: const Icon(Icons.save),
                             ),
                           ),
                         ],
@@ -110,12 +110,12 @@ class ListProjects extends StatelessWidget {
             const SizedBox(height: 12),
             Center(
               child: ElevatedButton(
-                onPressed: () => CreateProjectRoute().go(context),
+                onPressed: () => const CreateProjectRoute().go(context),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.add_outlined),
-                    SizedBox(width: 8),
+                    const Icon(Icons.add_outlined),
+                    const SizedBox(width: 8),
                     Text(t.project.createProject),
                   ],
                 ),
