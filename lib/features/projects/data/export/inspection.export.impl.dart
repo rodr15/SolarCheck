@@ -15,7 +15,7 @@ class InspectionExportImpl implements InspectionExport {
   Future<Uint8List> export(Inspection inspection) async {
     final excel = _generateInspectionExcel(inspection);
 
-    final bytes = excel.save();
+    final bytes = excel.encode();
     if (bytes == null) throw Exception('No se pudo generar el archivo Excel');
 
     return Uint8List.fromList(bytes);
