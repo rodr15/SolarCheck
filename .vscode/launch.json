@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "SAL 2.0 (DEV)",
+      "name": "SAL 2.0 (DEV - Mobile)",
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",
@@ -10,11 +10,27 @@
       "args": ["--flavor", "dev"]
     },
     {
-      "name": "SAL 2.0 (PROD)",
+      "name": "SAL 2.0 (PROD - Mobile)",
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",
       "args": ["--flavor", "prod"]
+    },
+    {
+      "name": "SAL 2.0 (DEV - Web)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "chrome",
+      "args": ["--dart-define=FLAVOR=dev"]
+    },
+    {
+      "name": "SAL 2.0 (PROD - Web)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "chrome",
+      "args": ["--dart-define=FLAVOR=prod"]
     }
   ]
 }
