@@ -5,6 +5,7 @@ import 'package:solar_check/core/di/injection.dart';
 import 'package:solar_check/features/projects/presentation/bloc/create_project_bloc/create_project.bloc.dart';
 import 'package:solar_check/features/projects/presentation/bloc/inspection_resume_bloc/inspection_resume.bloc.dart';
 import 'package:solar_check/features/projects/presentation/bloc/projects_bloc/projects.bloc.dart';
+import 'package:solar_check/features/projects/presentation/bloc/questionary_bloc/questionary.bloc.dart';
 import 'package:solar_check/features/projects/presentation/screens/screens.dart';
 
 part 'projects.route.g.dart';
@@ -77,8 +78,11 @@ class InspectionQuestionaryRoute extends GoRouteData
   final String inspectionId;
 
   @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      /* [ASRF] TODO: Here init the bloc with  projectId: projectId,
-        inspectionId: inspectionId,*/
-      InspectionQuestionaryScreen();
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (_) =>
+          getIt<QuestionaryBloc>()..add(QuestionaryEvent.started(inspectionId)),
+      child: InspectionQuestionaryScreen(),
+    );
+  }
 }

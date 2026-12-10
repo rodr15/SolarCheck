@@ -34,7 +34,7 @@ class InspectionResumeBloc
         (await _getLastInspection.call(event.projectId!)).inspectionId;
 
     await emit.forEach<Inspection>(
-      _watchInspection(inspectionId),
+      _watchInspection.call(inspectionId),
       onData: (inspection) => InspectionResumeState.success(inspection),
       onError: (error, _) {
         final code = error is AppException ? error.code : AppErrorCode.unkown;
