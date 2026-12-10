@@ -40,6 +40,7 @@ class ListProjects extends StatelessWidget {
                   padding: const EdgeInsets.all(12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 5,
                     children: [
                       Text(
                         p.project.name,
@@ -48,7 +49,6 @@ class ListProjects extends StatelessWidget {
                             .bodyLarge!
                             .copyWith(fontWeight: FontWeight.bold),
                       ),
-                      const SizedBox(height: 8),
                       LinearProgressIndicator(value: p.progress.fraction),
                       SizedBox(
                         width: double.infinity,
@@ -67,7 +67,6 @@ class ListProjects extends StatelessWidget {
                               .toList(),
                         ),
                       ),
-                      const SizedBox(height: 12),
                       ElevatedButton(
                         onPressed: () async => InspectionResumeRoute(
                                 projectId: p.project.projectId)
