@@ -48,7 +48,6 @@ class InspectionsRepositoryImpl implements InspectionsRepository {
 
   @override
   Future<void> saveInspection(Inspection inspection) async {
-    print('Inspection is saving ${inspection}');
     await _dataSource.save(InspectionModel.fromEntity(inspection));
   }
 
