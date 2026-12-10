@@ -1,16 +1,23 @@
+import 'dart:typed_data';
+
 import 'package:injectable/injectable.dart';
 import 'package:solar_check/core/errors/errors.dart';
 import 'package:solar_check/features/projects/data/datasources/local/inspections.local.datasource.dart';
 import 'package:solar_check/features/projects/data/models/inspection.model.dart';
 import 'package:solar_check/features/projects/domain/entities/inspection.entity.dart';
+import 'package:solar_check/features/projects/domain/exporters/inspection.export.dart';
 import 'package:solar_check/features/projects/domain/repositories/inspections.repository.dart';
 
 @Injectable(as: InspectionsRepository)
 class InspectionsRepositoryImpl implements InspectionsRepository {
   final InspectionLocalDataSource _dataSource;
+  final InspectionExport _exporter;
 
-  InspectionsRepositoryImpl({required InspectionLocalDataSource dataSource})
-      : _dataSource = dataSource;
+  InspectionsRepositoryImpl({
+    required InspectionLocalDataSource dataSource,
+    required InspectionExport exporter,
+  })  : _exporter = exporter,
+        _dataSource = dataSource;
 
   @override
   Future<Inspection> getById(String id) async {
@@ -66,4 +73,8 @@ class InspectionsRepositoryImpl implements InspectionsRepository {
       );
     });
   }
+
+  @override
+  Future<Uint8List> export(Inspection inspection) =>
+      _exporter.export(inspection);
 }
