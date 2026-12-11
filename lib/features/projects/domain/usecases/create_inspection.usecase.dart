@@ -26,8 +26,10 @@ class CreateInspectionUseCase {
       );
       await _repository.saveInspection(inspection);
     } catch (e) {
-      throw AppException(AppErrorCode.inspectionNotCreated,
-          detail: e.toString(),);
+      throw AppException(
+        AppErrorCode.inspectionNotCreated,
+        detail: e.toString(),
+      );
     }
   }
 }

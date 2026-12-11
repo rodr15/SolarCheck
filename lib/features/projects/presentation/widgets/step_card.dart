@@ -32,7 +32,8 @@ class StepCard extends StatelessWidget {
             children: [
               if (stepNumber != null && stepNumber!.isNotEmpty)
                 Container(
-                  padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 6),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 3, horizontal: 6),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(5),
                     color: Theme.of(context).highlightColor,

@@ -58,10 +58,12 @@ class InspectionResumeRoute extends GoRouteData with $InspectionResumeRoute {
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
       create: (_) => getIt<InspectionResumeBloc>()
-        ..add(InspectionResumeEvent.load(
-          projectId: projectId,
-          inspectionId: inspectionId,
-        ),),
+        ..add(
+          InspectionResumeEvent.load(
+            projectId: projectId,
+            inspectionId: inspectionId,
+          ),
+        ),
       child: const InspectionResumeScreen(),
     );
   }

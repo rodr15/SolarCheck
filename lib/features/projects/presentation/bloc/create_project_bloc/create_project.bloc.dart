@@ -47,10 +47,12 @@ class CreateProjectBloc extends Bloc<CreateProjectEvent, CreateProjectState> {
     try {
       final project = Project(name: state.name.value, type: state.type.value);
       await _createProject.call(project);
-      emit(state.copyWith(
-        status: FormzSubmissionStatus.success,
-        projectId: project.projectId,
-      ),);
+      emit(
+        state.copyWith(
+          status: FormzSubmissionStatus.success,
+          projectId: project.projectId,
+        ),
+      );
     } catch (e) {
       emit(state.copyWith(status: FormzSubmissionStatus.failure));
     }

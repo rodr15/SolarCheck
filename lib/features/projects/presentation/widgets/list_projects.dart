@@ -58,19 +58,21 @@ class ListProjects extends StatelessWidget {
                           spacing: 8.0,
                           runSpacing: 4.0,
                           children: ValidationStatus.values
-                              .map((s) => ValidateStatusChip(
-                                    status: s,
-                                    optionalText: '${inspectionValues[s]}',
-                                    shortText: true,
-                                    showTooltip: true,
-                                  ),)
+                              .map(
+                                (s) => ValidateStatusChip(
+                                  status: s,
+                                  optionalText: '${inspectionValues[s]}',
+                                  shortText: true,
+                                  showTooltip: true,
+                                ),
+                              )
                               .toList(),
                         ),
                       ),
                       ElevatedButton(
                         onPressed: () async => InspectionResumeRoute(
-                                projectId: p.project.projectId,)
-                            .go(context),
+                          projectId: p.project.projectId,
+                        ).go(context),
                         child: SizedBox(
                           width: double.infinity,
                           child: Center(

@@ -7,9 +7,10 @@ extension InspectionUpdateX on Inspection {
     required SectionItem updatedItem,
   }) {
     return copyWith(
-        inspectionAnswers: inspectionAnswers
-            .map((section) => section.replaceItem(updatedItem))
-            .toList(),);
+      inspectionAnswers: inspectionAnswers
+          .map((section) => section.replaceItem(updatedItem))
+          .toList(),
+    );
   }
 
   List<SectionItem> getAllFlattenItems() {

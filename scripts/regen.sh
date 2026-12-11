@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -e
 
-# 1. Limpiar caché de build_runner
+# 1. Clean the cache
 fvm dart run build_runner clean
 
-# 2. Borrar archivos generados por build_runner / slang / flutter_gen
+# 2. Remove the generated files by build_runner/ slang / flutter_gen
 find lib test -type f \( \
   -name "*.g.dart" -o \
   -name "*.freezed.dart" -o \
@@ -13,11 +13,11 @@ find lib test -type f \( \
   -name "*.i18n.g.dart" \
 \) -delete
 
-# Si usas flutter_gen y genera carpeta de salida en lib/gen (ajusta si usas otra ruta)
+# When flutter_gen is used
 rm -rf lib/gen
 
-# 3. Regenerar todo desde cero
+# Generate files from 0
 fvm dart run build_runner build --delete-conflicting-outputs
 
-# 4. Formatear código generado y de trabajo
+# 4. Format all the code
 fvm dart format lib test

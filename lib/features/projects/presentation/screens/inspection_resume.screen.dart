@@ -24,7 +24,8 @@ class InspectionResumeScreen extends StatelessWidget {
                 );
               },
               error: (error) => Text(t.catalog.error.loading),
-              orElse: () => const Center(child: CircularProgressIndicator.adaptive()),
+              orElse: () =>
+                  const Center(child: CircularProgressIndicator.adaptive()),
             );
           },
         ),

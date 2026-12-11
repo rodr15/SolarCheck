@@ -14,7 +14,8 @@ class InspectionLocalDataSource {
   Future<List<InspectionModel>> getByProjectId(String projectId) async =>
       _inspectionsBox.values.where((i) => i.projectId == projectId).toList();
   Future<InspectionModel?> getLastInspectionByProjectId(
-      String projectId,) async {
+    String projectId,
+  ) async {
     final inspections = await getByProjectId(projectId);
 
     if (inspections.isEmpty) return null;

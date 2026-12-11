@@ -55,14 +55,15 @@ class LandingEmptyProjects extends StatelessWidget {
                   ],
                 ),
                 ElevatedButton(
-                    onPressed: () => const CreateProjectRoute().go(context),
-                    child: const Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.add_outlined),
-                        Text('Crea nuevo proyecto'),
-                      ],
-                    ),),
+                  onPressed: () => const CreateProjectRoute().go(context),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.add_outlined),
+                      Text('Crea nuevo proyecto'),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
@@ -75,9 +76,12 @@ class LandingEmptyProjects extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Text('Flujo rápido en 3 pasos'),
-                  Text('Guia rapida',
-                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                          color: Theme.of(context).colorScheme.primary,),),
+                  Text(
+                    'Guia rapida',
+                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                  ),
                 ],
               ),
               const StepCard(
@@ -90,12 +94,13 @@ class LandingEmptyProjects extends StatelessWidget {
                 title: 'Evaluacion visual',
                 subtitle: 'Valida rapidamente',
                 bottomExtracontent: Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 8,
-                    runSpacing: 2,
-                    children: ValidationStatus.values
-                        .map((s) => ValidateStatusChip(status: s))
-                        .toList(),),
+                  alignment: WrapAlignment.center,
+                  spacing: 8,
+                  runSpacing: 2,
+                  children: ValidationStatus.values
+                      .map((s) => ValidateStatusChip(status: s))
+                      .toList(),
+                ),
               ),
               const StepCard(
                 stepNumber: '3',

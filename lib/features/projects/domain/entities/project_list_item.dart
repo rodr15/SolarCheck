@@ -5,9 +5,10 @@ import 'package:solar_check/features/projects/domain/entities/inspection_progres
 import 'package:solar_check/features/projects/domain/entities/project.entity.dart';
 
 class ProjectListItem {
-  const ProjectListItem(
-      {required Project project, required Inspection inspection,})
-      : _project = project,
+  const ProjectListItem({
+    required Project project,
+    required Inspection inspection,
+  })  : _project = project,
         _inspection = inspection;
 
   final Project _project;
