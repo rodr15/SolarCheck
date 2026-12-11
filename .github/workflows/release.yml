@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   release:
-    # Just is excecuted if the commit message starts with  "release:" o "release(...):"
+    # Only runs if the commit message starts with "release:" or "release("
     if: startsWith(github.event.head_commit.message, 'release:') || startsWith(github.event.head_commit.message, 'release(')
     runs-on: ubuntu-latest
     steps:
@@ -33,10 +33,12 @@ jobs:
         id: version
         shell: bash
         run: |
+          set -euo pipefail
+
           COMMIT_MSG="${{ github.event.head_commit.message }}"
           BRANCH="${{ github.ref_name }}"
 
-          # Determinar canal y flavor según la rama
+          # Determine channel and flavor based on branch
           if [ "$BRANCH" = "main" ]; then
             FLAVOR="prod"
             ENTRY_POINT="lib/main_prod.dart"
@@ -47,7 +49,7 @@ jobs:
             PRERELEASE="true"
           fi
 
-          # Detectar incremento opcional en el mensaje: release(minor): ... o release(major): ...
+          # Detect optional version bump in commit message: release(minor): ... or release(major): ...
           BUMP="patch"
           if echo "$COMMIT_MSG" | grep -qiE '^release\(major\):'; then
             BUMP="major"
@@ -55,8 +57,8 @@ jobs:
             BUMP="minor"
           fi
 
-          # Último tag estable vMAJOR.MINOR.PATCH
-          LATEST_STABLE=$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' | grep -v -- '-' | sort -V | tail -n 1)
+          # Latest stable tag matching vMAJOR.MINOR.PATCH
+          LATEST_STABLE=$(git tag -l | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1 || true)
           if [ -z "$LATEST_STABLE" ]; then
             LATEST_STABLE="v0.0.0"
           fi
@@ -81,8 +83,8 @@ jobs:
             TAG_NAME="v${BASE_VERSION}"
             PUBSPEC_VERSION="${BASE_VERSION}"
           else
-            # Buscar último beta para esta BASE_VERSION (ej. v1.0.1-beta.2)
-            LAST_BETA=$(git tag -l "v${BASE_VERSION}-beta.*" | sort -V | tail -n 1)
+            # Find latest beta for this BASE_VERSION (e.g. v1.0.1-beta.2)
+            LAST_BETA=$(git tag -l | grep -E "^v${BASE_VERSION}-beta\.[0-9]+$" | sort -V | tail -n 1 || true)
             if [ -z "$LAST_BETA" ]; then
               BETA_NUM=1
             else
@@ -93,12 +95,15 @@ jobs:
             PUBSPEC_VERSION="${BASE_VERSION}-beta.${BETA_NUM}"
           fi
 
-          echo "flavor=$FLAVOR" >> "$GITHUB_OUTPUT"
-          echo "entry_point=$ENTRY_POINT" >> "$GITHUB_OUTPUT"
-          echo "prerelease=$PRERELEASE" >> "$GITHUB_OUTPUT"
-          echo "tag_name=$TAG_NAME" >> "$GITHUB_OUTPUT"
-          echo "pubspec_version=$PUBSPEC_VERSION" >> "$GITHUB_OUTPUT"
-          echo "Calculado -> Tag: $TAG_NAME | Flavor: $FLAVOR | Prerelease: $PRERELEASE"
+          {
+            echo "flavor=$FLAVOR"
+            echo "entry_point=$ENTRY_POINT"
+            echo "prerelease=$PRERELEASE"
+            echo "tag_name=$TAG_NAME"
+            echo "pubspec_version=$PUBSPEC_VERSION"
+          } >> "$GITHUB_OUTPUT"
+
+          echo "Calculated -> Tag: $TAG_NAME | Flavor: $FLAVOR | Prerelease: $PRERELEASE"
 
       - name: Install dependencies
         run: flutter pub get
