@@ -30,7 +30,7 @@ jobs:
         run: dart format --output=none --set-exit-if-changed lib test tool
 
       - name: Regenerate generated files
-        run: SKIP_FORMAT=true ./scripts/regen
+        run: SKIP_FORMAT=true ./scripts/regen.sh
 
       - name: Static analysis
         run: dart analyze
