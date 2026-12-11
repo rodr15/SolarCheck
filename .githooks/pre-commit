@@ -1,8 +1,11 @@
 #!/usr/bin/env sh
 set -e
 
-echo "Ejecutando dart analyze..."
+echo "Verify the code format..."
+fvm dart format --output=none --set-exit-if-changed lib test tool
+
+echo "dart analyze..."
 fvm dart analyze
 
-echo "Validando regla Data -> Domain -> UI..."
+echo "Validate architecture rule Data -> Domain -> UI..."
 fvm dart run tool/check_architecture.dart

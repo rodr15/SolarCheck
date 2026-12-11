@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   release:
-    # Solo se ejecuta si el mensaje del commit empieza por "release:" o "release(...):"
+    # Just is excecuted if the commit message starts with  "release:" o "release(...):"
     if: startsWith(github.event.head_commit.message, 'release:') || startsWith(github.event.head_commit.message, 'release(')
     runs-on: ubuntu-latest
     steps:

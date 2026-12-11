@@ -7,9 +7,9 @@ COMMIT_MSG=$(head -n 1 "$MSG_FILE" | tr -d '\r')
 PATTERN="^(fix|add|remove|feat|refactor|chore)\([a-z0-9_-]+\): .{3,120}$|^release(\([a-z0-9_-]+\))?: .{3,120}$"
 
 if ! echo "$COMMIT_MSG" | grep -qE "$PATTERN"; then
-  echo "Commit rechazado por formato inválido."
-  echo "Recibido: '$COMMIT_MSG'"
-  echo "Usa: <fix|add|remove>(<feature>): <descripción>  (ej. add(auth): login bloc)"
-  echo "O para release: release: <descripción>"
+  echo "Commit rejected due to invalid format."
+  echo "Received: '$COMMIT_MSG'"
+  echo "Use: <fix|add|remove>(<feature>): <description>  (e.g. add(auth): login bloc)"
+  echo "Or for release: release: <description>"
   exit 1
 fi
