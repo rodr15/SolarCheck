@@ -1,6 +1,6 @@
-import 'package:solar_check/features/projects/data/models/validation.status.dart';
 import 'package:solar_check/features/projects/domain/entities/inspection.entity.dart';
 import 'package:solar_check/features/projects/domain/entities/section.entity.dart';
+import 'package:solar_check/features/projects/domain/entities/validation.status.dart';
 
 extension InspectionUpdateX on Inspection {
   Inspection updateSectionItem({

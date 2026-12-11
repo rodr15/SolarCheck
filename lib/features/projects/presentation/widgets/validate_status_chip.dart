@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:solar_check/features/projects/data/models/validation.status.dart';
+import 'package:solar_check/features/projects/domain/entities/validation.status.dart';
 
 class ValidateStatusChip extends StatelessWidget {
   final ValidationStatus status;

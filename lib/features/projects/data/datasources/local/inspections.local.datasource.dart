@@ -32,7 +32,7 @@ class InspectionLocalDataSource {
 
   Stream<InspectionModel> watchInspection(String inspectionId) async* {
     final initial = _inspectionsBox.get(inspectionId);
-    if (initial == null) {      
+    if (initial == null) {
       throw const AppException(AppErrorCode.inspectionNotFound);
     }
     yield initial;

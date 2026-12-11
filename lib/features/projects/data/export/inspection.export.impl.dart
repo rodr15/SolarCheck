@@ -2,9 +2,9 @@ import 'dart:typed_data';
 
 import 'package:excel_plus/excel_plus.dart';
 import 'package:injectable/injectable.dart';
-import 'package:solar_check/features/projects/data/models/validation.status.dart';
 import 'package:solar_check/features/projects/domain/entities/inspection.entity.dart';
 import 'package:solar_check/features/projects/domain/entities/section.entity.dart';
+import 'package:solar_check/features/projects/domain/entities/validation.status.dart';
 import 'package:solar_check/features/projects/domain/exporters/inspection.export.dart';
 
 @Injectable(as: InspectionExport)

@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:solar_check/features/projects/data/models/validation.status.dart';
+import 'package:solar_check/features/projects/domain/entities/validation.status.dart';
 
 part 'section.entity.freezed.dart';
 

@@ -1,5 +1,5 @@
 import 'package:formz/formz.dart';
-import 'package:solar_check/features/projects/data/models/project_type.dart';
+import 'package:solar_check/features/projects/domain/entities/project_type.dart';
 
 enum ProjectTypeValidationError { required }
 

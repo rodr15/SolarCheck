@@ -1,7 +1,7 @@
-import 'package:solar_check/features/projects/data/models/validation.status.dart';
 import 'package:solar_check/features/projects/domain/entities/inspection.entity.dart';
 import 'package:solar_check/features/projects/domain/entities/inspection.entity.extension.dart';
 import 'package:solar_check/features/projects/domain/entities/section.entity.dart';
+import 'package:solar_check/features/projects/domain/entities/validation.status.dart';
 
 class InspectionProgress {
   InspectionProgress({required this.inspection})

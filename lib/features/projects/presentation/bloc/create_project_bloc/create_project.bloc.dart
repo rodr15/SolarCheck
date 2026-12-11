@@ -3,8 +3,8 @@ import 'package:formz/formz.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:solar_check/features/auth/presentation/inputs/inputs.dart';
-import 'package:solar_check/features/projects/data/models/project_type.dart';
 import 'package:solar_check/features/projects/domain/entities/project.entity.dart';
+import 'package:solar_check/features/projects/domain/entities/project_type.dart';
 import 'package:solar_check/features/projects/domain/usecases/create_project_with_inspection.usecase.dart';
 
 part 'create_project.bloc.freezed.dart';

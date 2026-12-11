@@ -18,16 +18,10 @@
     "build/**": true
   },
   "editor.formatOnSave": true,
-  "editor.rulers": [
-    80
-  ],
+  "editor.rulers": [80],
   "dart.lineLength": 80,
   "dart.previewFlutterUiGuides": true,
-  "dart.analysisExcludedFolders": [
-    ".dart_tool",
-    "build",
-    ".fvm"
-  ],
+  "dart.analysisExcludedFolders": [".dart_tool", "build", ".fvm"],
   "files.associations": {
     ".githooks/*": "shellscript"
   }

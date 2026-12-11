@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:solar_check/features/projects/data/models/project_type.dart';
+import 'package:solar_check/features/projects/domain/entities/project_type.dart';
 import 'package:solar_check/features/projects/presentation/bloc/create_project_bloc/create_project.bloc.dart';
 import 'package:solar_check/features/projects/presentation/routes/projects.route.dart';
 import 'package:solar_check/features/projects/presentation/widgets/option_card.dart';

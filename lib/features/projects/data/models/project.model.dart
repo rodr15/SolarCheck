@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:solar_check/features/projects/data/models/project_type.dart';
 import 'package:solar_check/features/projects/domain/entities/project.entity.dart';
+import 'package:solar_check/features/projects/domain/entities/project_type.dart';
 
 part 'project.model.freezed.dart';
 part 'project.model.g.dart';

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:solar_check/features/projects/data/models/validation.status.dart';
+import 'package:solar_check/features/projects/domain/entities/validation.status.dart';
 import 'package:solar_check/features/projects/presentation/routes/projects.route.dart';
 import 'package:solar_check/features/projects/presentation/widgets/step_card.dart';
 import 'package:solar_check/features/projects/presentation/widgets/validate_status_chip.dart';
