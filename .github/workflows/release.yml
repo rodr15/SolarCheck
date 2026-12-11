@@ -41,11 +41,11 @@ jobs:
           # Determine channel and flavor based on branch
           if [ "$BRANCH" = "main" ]; then
             FLAVOR="prod"
-            ENTRY_POINT="lib/main_prod.dart"
+            ENTRY_POINT="lib/main.dart"
             PRERELEASE="false"
           else
             FLAVOR="dev"
-            ENTRY_POINT="lib/main_dev.dart"
+            ENTRY_POINT="lib/main.dart"
             PRERELEASE="true"
           fi
 
