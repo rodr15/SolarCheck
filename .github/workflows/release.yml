@@ -108,6 +108,9 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Regenerate generated files
+        run: SKIP_FORMAT=true ./scripts/regen
+
       - name: Run quality checks
         run: |
           dart analyze
